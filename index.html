@@ -1,0 +1,2866 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Nana &amp; Rotina — Sono, Saúde e Família</title>
+
+  <!-- Configuração PWA & Ícone do Bebê Sorrindo Embutido -->
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#8B5CF6" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Nana &amp; Rotina" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%238B5CF6'/%3E%3Cstop offset='100%25' stop-color='%23EC4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='115' fill='url(%23bg)'/%3E%3Ccircle cx='118' cy='272' r='36' fill='%23FDE6D8'/%3E%3Ccircle cx='394' cy='272' r='36' fill='%23FDE6D8'/%3E%3Ccircle cx='256' cy='268' r='142' fill='%23FFF1E6'/%3E%3Cpath d='M256 126 C230 92, 285 82, 272 126 C295 104, 315 128, 284 142' fill='none' stroke='%238D5B4C' stroke-width='14' stroke-linecap='round'/%3E%3Cpath d='M188 248 Q206 226 224 248' fill='none' stroke='%233B2F2F' stroke-width='14' stroke-linecap='round'/%3E%3Cpath d='M288 248 Q306 226 324 248' fill='none' stroke='%233B2F2F' stroke-width='14' stroke-linecap='round'/%3E%3Cellipse cx='174' cy='286' rx='22' ry='13' fill='%23FDA4AF' opacity='0.75'/%3E%3Cellipse cx='338' cy='286' rx='22' ry='13' fill='%23FDA4AF' opacity='0.75'/%3E%3Cpath d='M214 298 Q256 346 298 298 Z' fill='%23FB7185' stroke='%233B2F2F' stroke-width='10' stroke-linejoin='round'/%3E%3Cpath d='M234 316 Q256 332 278 316' fill='none' stroke='%23FFE4E6' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E"
+  />
+  <link
+    rel="apple-touch-icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%238B5CF6'/%3E%3Cstop offset='100%25' stop-color='%23EC4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='115' fill='url(%23bg)'/%3E%3Ccircle cx='118' cy='272' r='36' fill='%23FDE6D8'/%3E%3Ccircle cx='394' cy='272' r='36' fill='%23FDE6D8'/%3E%3Ccircle cx='256' cy='268' r='142' fill='%23FFF1E6'/%3E%3Cpath d='M256 126 C230 92, 285 82, 272 126 C295 104, 315 128, 284 142' fill='none' stroke='%238D5B4C' stroke-width='14' stroke-linecap='round'/%3E%3Cpath d='M188 248 Q206 226 224 248' fill='none' stroke='%233B2F2F' stroke-width='14' stroke-linecap='round'/%3E%3Cpath d='M288 248 Q306 226 324 248' fill='none' stroke='%233B2F2F' stroke-width='14' stroke-linecap='round'/%3E%3Cellipse cx='174' cy='286' rx='22' ry='13' fill='%23FDA4AF' opacity='0.75'/%3E%3Cellipse cx='338' cy='286' rx='22' ry='13' fill='%23FDA4AF' opacity='0.75'/%3E%3Cpath d='M214 298 Q256 346 298 298 Z' fill='%23FB7185' stroke='%233B2F2F' stroke-width='10' stroke-linejoin='round'/%3E%3Cpath d='M234 316 Q256 332 278 316' fill='none' stroke='%23FFE4E6' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts: Nunito & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Nunito', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f5f3ff',
+              100: '#ede9fe',
+              200: '#ddd6fe',
+              300: '#c4b5fd',
+              400: '#a78bfa',
+              500: '#8b5cf6',
+              600: '#7c3aed',
+              700: '#6d28d9',
+              800: '#5b21b6',
+              900: '#4c1d95',
+            },
+            night: {
+              950: '#0a0d14',
+              900: '#111623',
+              800: '#1a2234',
+              700: '#263149',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+    .font-display { font-family: 'Nunito', sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(139, 92, 246, 0.3); border-radius: 9999px; }
+
+    @keyframes pulse-soft {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.78; transform: scale(1.03); }
+    }
+    .animate-pulse-soft { animation: pulse-soft 2.5s infinite ease-in-out; }
+    .tab-active { color: #7c3aed; }
+    .dark .tab-active { color: #a78bfa; }
+  </style>
+</head>
+<body class="bg-[#FAF8F5] text-slate-800 dark:bg-night-950 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+  <!-- Notificações visuais na tela -->
+  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-[70] flex flex-col gap-2 w-[92%] max-w-md pointer-events-none"></div>
+
+  <!-- Cabeçalho superior com seletor de bebê, status de sincronização e modo noturno -->
+  <header class="sticky top-0 z-30 bg-[#FAF8F5]/95 dark:bg-night-950/95 backdrop-blur-md border-b border-slate-200/70 dark:border-night-800 px-3 sm:px-4 py-2.5">
+    <div class="max-w-2xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button type="button" onclick="openBabySwitcherModal()" class="flex items-center gap-2.5 text-left group min-w-0">
+          <div id="header-baby-avatar" class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-500 to-indigo-600 flex items-center justify-center text-white font-display font-extrabold text-base shadow-md shrink-0">
+            J
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1">
+              <h1 id="header-baby-name" class="font-display font-extrabold text-base sm:text-lg leading-tight truncate">Joshua</h1>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 shrink-0"></i>
+            </div>
+            <p id="header-baby-age" class="text-[11px] text-slate-500 dark:text-slate-400 font-medium truncate">Carregando...</p>
+          </div>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="switchTab('conta')" id="sync-status-pill" class="px-2.5 py-1.5 rounded-full text-[11px] font-bold flex items-center gap-1.5 bg-slate-200/70 dark:bg-night-800 text-slate-600 dark:text-slate-300 transition">
+          <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span id="sync-text" class="hidden sm:inline">Modo Local</span>
+        </button>
+
+        <button type="button" onclick="openContractionModal()" title="Contador de Contrações" class="p-2 rounded-xl bg-white dark:bg-night-800 border border-slate-200/80 dark:border-night-700 text-rose-500 shadow-sm hover:scale-105 transition">
+          <i data-lucide="heart-pulse" class="w-4 h-4"></i>
+        </button>
+
+        <button type="button" onclick="toggleDarkMode()" title="Modo Noturno (Madrugada)" class="p-2 rounded-xl bg-white dark:bg-night-800 border border-slate-200/80 dark:border-night-700 text-slate-600 dark:text-amber-300 shadow-sm hover:scale-105 transition">
+          <i id="theme-icon" data-lucide="moon" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Barra de cronômetro ativo -->
+  <div id="active-timer-banner" class="hidden sticky top-[61px] z-20 px-3 sm:px-4 pt-2 max-w-2xl mx-auto w-full">
+    <div class="bg-gradient-to-r from-indigo-600 via-brand-600 to-violet-600 dark:from-indigo-900 dark:to-brand-900 text-white rounded-2xl p-3 shadow-lg shadow-brand-600/20 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center animate-pulse-soft shrink-0">
+          <i id="active-timer-icon" data-lucide="moon" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <p id="active-timer-label" class="text-[11px] font-bold uppercase tracking-wider text-indigo-100 truncate">Cronômetro ativo</p>
+          <p id="active-timer-clock" class="font-display font-extrabold text-2xl tracking-tight">00:00:00</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="togglePauseActiveTimer()" class="p-2.5 rounded-xl bg-white/20 hover:bg-white/30 transition" title="Pausar/Retomar">
+          <i id="pause-timer-icon" data-lucide="pause" class="w-4 h-4"></i>
+        </button>
+        <button type="button" onclick="cancelActiveTimer()" class="p-2.5 rounded-xl bg-rose-500/40 hover:bg-rose-500/60 transition" title="Descartar">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+        <button type="button" onclick="finishActiveTimer()" class="px-3.5 py-2 rounded-xl bg-white text-brand-700 font-bold text-xs sm:text-sm shadow-sm hover:bg-indigo-50 transition flex items-center gap-1">
+          <i data-lucide="check" class="w-4 h-4"></i> Salvar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Área principal das abas -->
+  <main class="flex-1 max-w-2xl w-full mx-auto px-3 sm:px-4 pt-3 pb-28">
+
+    <!-- Aba Início: ações rápidas, régua 24h, previsão de sono, registro por texto e resumo -->
+    <section id="view-inicio" class="space-y-4">
+      <div>
+        <div class="flex items-center justify-between mb-1.5 px-0.5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Ações Rápidas (Deslize →)</span>
+          <span class="text-[11px] text-slate-400">Toque para registrar</span>
+        </div>
+        <div id="activities-carousel" class="flex gap-3 overflow-x-auto no-scrollbar py-1.5 px-0.5"></div>
+      </div>
+
+      <div class="bg-white dark:bg-night-900 rounded-3xl p-3.5 border border-slate-200/80 dark:border-night-800 shadow-sm space-y-2.5">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="changeSelectedDate(-1)" class="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-night-800 text-slate-500">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            </button>
+            <button type="button" onclick="document.getElementById('home-date-picker').showPicker?.()" class="font-display font-bold text-sm text-slate-800 dark:text-slate-100 flex items-center gap-1.5 px-2 py-1 rounded-xl hover:bg-slate-100 dark:hover:bg-night-800">
+              <span id="home-date-label">Hoje</span>
+              <i data-lucide="calendar" class="w-3.5 h-3.5 text-brand-500"></i>
+            </button>
+            <input type="date" id="home-date-picker" onchange="onHomeDateChange(this.value)" class="sr-only" />
+            <button type="button" onclick="changeSelectedDate(1)" class="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-night-800 text-slate-500">
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <div class="flex items-center gap-2 text-[11px] font-semibold">
+            <span class="flex items-center gap-1 text-indigo-600 dark:text-indigo-400"><span class="w-2 h-2 rounded-full bg-indigo-500"></span>Sono</span>
+            <span class="flex items-center gap-1 text-rose-500"><span class="w-2 h-2 rounded-full bg-rose-500"></span>Mamada</span>
+            <span class="flex items-center gap-1 text-emerald-500"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Fralda</span>
+          </div>
+        </div>
+
+        <div class="relative pt-1 pb-4">
+          <div id="ruler-24h-track" class="relative w-full h-8 bg-slate-100 dark:bg-night-950 rounded-xl border border-slate-200/70 dark:border-night-800 overflow-hidden"></div>
+          <div class="flex justify-between text-[10px] font-semibold text-slate-400 mt-1 px-0.5">
+            <span>00h</span><span>04h</span><span>08h</span><span>12h</span><span>16h</span><span>20h</span><span>24h</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative overflow-hidden rounded-3xl p-4 sm:p-5 bg-gradient-to-br from-brand-600 via-indigo-600 to-violet-700 dark:from-night-800 dark:via-indigo-950 dark:to-night-900 text-white shadow-lg shadow-brand-500/15 border border-white/10">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2 mb-1.5 flex-wrap">
+              <span id="nap-status-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/20 backdrop-blur-sm">
+                <i data-lucide="sparkles" class="w-3 h-3 text-amber-300"></i> SweetSpot® Adaptativo
+              </span>
+              <span id="sweetspot-adjustment-tag" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-400/25 text-amber-200">
+                Ajustado pela soneca anterior
+              </span>
+            </div>
+            <h2 id="nap-prediction-title" class="font-display font-extrabold text-xl sm:text-2xl tracking-tight">
+              Próxima soneca às --:--
+            </h2>
+            <p id="nap-prediction-subtitle" class="text-xs sm:text-sm text-indigo-100 mt-0.5">
+              Registre quando o bebê acordou para calcular.
+            </p>
+          </div>
+
+          <div class="text-right shrink-0">
+            <select id="nap-schedule-select" onchange="updateNapScheduleMode(this.value)" class="bg-black/25 text-white text-[11px] font-bold rounded-xl px-2.5 py-1.5 border border-white/15 focus:outline-none">
+              <option value="auto" class="text-slate-900">Sonecas: Auto</option>
+              <option value="4" class="text-slate-900">4 Sonecas/dia</option>
+              <option value="3" class="text-slate-900">3 Sonecas/dia</option>
+              <option value="2" class="text-slate-900">2 Sonecas/dia</option>
+              <option value="1" class="text-slate-900">1 Soneca/dia</option>
+            </select>
+            <div class="mt-1.5">
+              <span class="text-[10px] uppercase text-indigo-200 block">Vigília Ideal</span>
+              <span id="wake-window-display" class="font-display font-extrabold text-sm text-amber-300">1h 30m</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-3.5">
+          <div class="flex justify-between text-[11px] font-medium text-indigo-100 mb-1">
+            <span id="last-wake-label">Último despertar: --:--</span>
+            <span id="nap-countdown-label">Aguardando</span>
+          </div>
+          <div class="w-full h-2 bg-black/25 rounded-full overflow-hidden">
+            <div id="wake-progress-bar" class="h-full rounded-full bg-gradient-to-r from-emerald-300 via-amber-300 to-rose-400 transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <form onsubmit="handleMagicTextLog(event)" class="bg-white dark:bg-night-900 p-2.5 rounded-2xl border border-slate-200/80 dark:border-night-800 shadow-sm flex items-center gap-2">
+        <div class="w-8 h-8 rounded-xl bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0">
+          <i data-lucide="wand-2" class="w-4 h-4"></i>
+        </div>
+        <input id="magic-log-input" type="text" placeholder="Registro mágico: ex. 'Mamou 120ml agora' ou 'Fralda molhada às 14:10'" class="flex-1 bg-transparent text-xs sm:text-sm focus:outline-none placeholder:text-slate-400" />
+        <button type="submit" id="magic-log-btn" class="px-3 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shrink-0 transition">
+          Registrar
+        </button>
+      </form>
+
+      <div class="grid grid-cols-4 gap-2">
+        <div class="bg-white dark:bg-night-900 p-2.5 rounded-2xl border border-slate-200/70 dark:border-night-800 text-center">
+          <span class="text-[10px] font-bold text-slate-400 uppercase block">Sono</span>
+          <span id="summary-sleep" class="font-display font-extrabold text-sm sm:text-base text-indigo-600 dark:text-indigo-400">0h 00m</span>
+        </div>
+        <div class="bg-white dark:bg-night-900 p-2.5 rounded-2xl border border-slate-200/70 dark:border-night-800 text-center">
+          <span class="text-[10px] font-bold text-slate-400 uppercase block">Mamadas</span>
+          <span id="summary-feeds" class="font-display font-extrabold text-sm sm:text-base text-rose-500">0x</span>
+        </div>
+        <div class="bg-white dark:bg-night-900 p-2.5 rounded-2xl border border-slate-200/70 dark:border-night-800 text-center">
+          <span class="text-[10px] font-bold text-slate-400 uppercase block">Volume</span>
+          <span id="summary-volume" class="font-display font-extrabold text-sm sm:text-base text-sky-600 dark:text-sky-400">0 ml</span>
+        </div>
+        <div class="bg-white dark:bg-night-900 p-2.5 rounded-2xl border border-slate-200/70 dark:border-night-800 text-center">
+          <span class="text-[10px] font-bold text-slate-400 uppercase block">Fraldas</span>
+          <span id="summary-diapers" class="font-display font-extrabold text-sm sm:text-base text-emerald-600 dark:text-emerald-400">0</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="font-display font-bold text-sm text-slate-700 dark:text-slate-200">Registros do Dia</h3>
+          <select id="home-category-filter" onchange="renderHomeRecords()" class="text-xs bg-white dark:bg-night-900 border border-slate-200 dark:border-night-700 rounded-xl px-2.5 py-1 text-slate-600 dark:text-slate-300">
+            <option value="all">Todas as categorias</option>
+          </select>
+        </div>
+        <div id="home-records-list" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- Aba Estatísticas -->
+    <section id="view-estatisticas" class="hidden space-y-4">
+      <div class="bg-white dark:bg-night-900 p-4 rounded-3xl border border-slate-200/80 dark:border-night-800 shadow-sm space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex-1">
+            <label class="text-[10px] font-bold uppercase text-slate-400 block mb-1">Atividade Analisada</label>
+            <select id="stats-category-select" onchange="renderStatistics()" class="w-full font-display font-extrabold text-base bg-slate-50 dark:bg-night-800 border border-slate-200 dark:border-night-700 rounded-2xl px-3 py-2 focus:outline-none"></select>
+          </div>
+          <div>
+            <label class="text-[10px] font-bold uppercase text-slate-400 block mb-1">Período</label>
+            <select id="stats-range-select" onchange="renderStatistics()" class="font-bold text-xs bg-slate-50 dark:bg-night-800 border border-slate-200 dark:border-night-700 rounded-2xl px-3 py-2.5 focus:outline-none">
+              <option value="7">Últimos 7 dias</option>
+              <option value="14">Últimos 14 dias</option>
+              <option value="30">Últimos 30 dias</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-1.5 p-1 bg-slate-100 dark:bg-night-800 rounded-2xl">
+          <button type="button" onclick="setStatsMetric('count')" id="stats-tab-count" class="py-2 rounded-xl text-xs font-bold bg-white dark:bg-night-900 shadow-sm text-brand-600 dark:text-brand-400">
+            Número de vezes
+          </button>
+          <button type="button" onclick="setStatsMetric('amount')" id="stats-tab-amount" class="py-2 rounded-xl text-xs font-bold text-slate-500">
+            Duração / Vol.
+          </button>
+          <button type="button" onclick="setStatsMetric('hourly')" id="stats-tab-hourly" class="py-2 rounded-xl text-xs font-bold text-slate-500">
+            Hora do dia
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 pt-1">
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-night-950 border border-slate-100 dark:border-night-800">
+            <span class="text-[10px] font-bold text-slate-400 uppercase block">Total</span>
+            <span id="stat-card-total" class="font-display font-extrabold text-base text-slate-800 dark:text-white">--</span>
+          </div>
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-night-950 border border-slate-100 dark:border-night-800">
+            <span class="text-[10px] font-bold text-slate-400 uppercase block">Média / Dia</span>
+            <span id="stat-card-avg" class="font-display font-extrabold text-base text-brand-600 dark:text-brand-400">--</span>
+          </div>
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-night-950 border border-slate-100 dark:border-night-800">
+            <span class="text-[10px] font-bold text-slate-400 uppercase block">Intervalo Méd.</span>
+            <span id="stat-card-interval" class="font-display font-extrabold text-base text-indigo-600 dark:text-indigo-400">--</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-night-900 p-4 rounded-3xl border border-slate-200/80 dark:border-night-800 shadow-sm">
+        <div class="flex items-center justify-between mb-2">
+          <span id="stats-chart-title" class="text-sm font-bold">Evolução Diária</span>
+          <span class="text-[11px] text-slate-400">100% desbloqueado</span>
+        </div>
+        <div class="relative h-56 w-full">
+          <canvas id="statsMainChart"></canvas>
+        </div>
+      </div>
+
+      <div id="stats-breakdown-card" class="bg-white dark:bg-night-900 p-4 rounded-3xl border border-slate-200/80 dark:border-night-800 shadow-sm space-y-3"></div>
+    </section>
+
+    <!-- Aba Linha do Tempo -->
+    <section id="view-timeline" class="hidden space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h2 class="font-display font-extrabold text-xl">Linha do Tempo Completa</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Histórico unificado da família</p>
+        </div>
+        <button type="button" onclick="copyPediatricianReport()" class="px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-sm flex items-center gap-1.5 transition">
+          <i data-lucide="share-2" class="w-4 h-4"></i> Relatório Pediatra
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input id="timeline-search-input" type="text" oninput="renderFullTimeline()" placeholder="Buscar em notas, remédios, vacinas..." class="w-full pl-9 pr-3.5 py-2.5 rounded-2xl bg-white dark:bg-night-900 border border-slate-200 dark:border-night-800 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500" />
+        </div>
+        <select id="timeline-filter-cat" onchange="renderFullTimeline()" class="rounded-2xl bg-white dark:bg-night-900 border border-slate-200 dark:border-night-800 px-3.5 py-2.5 text-xs font-semibold">
+          <option value="all">Todas as 20 atividades</option>
+        </select>
+      </div>
+
+      <div id="full-timeline-container" class="space-y-4"></div>
+    </section>
+
+    <!-- Aba Desenvolvimento, Crescimento e Estoque -->
+    <section id="view-desenvolvimento" class="hidden space-y-4">
+      <div class="grid grid-cols-3 gap-1.5 p-1 bg-slate-200/70 dark:bg-night-900 rounded-2xl">
+        <button type="button" onclick="switchDevSubtab('saltos')" id="dev-sub-saltos" class="py-2 rounded-xl text-xs font-bold bg-white dark:bg-night-800 shadow-sm text-brand-600 dark:text-brand-400">
+          Saltos &amp; Sonecas
+        </button>
+        <button type="button" onclick="switchDevSubtab('crescimento')" id="dev-sub-crescimento" class="py-2 rounded-xl text-xs font-bold text-slate-500">
+          Crescimento OMS
+        </button>
+        <button type="button" onclick="switchDevSubtab('estoque')" id="dev-sub-estoque" class="py-2 rounded-xl text-xs font-bold text-slate-500">
+          Estoque de Leite
+        </button>
+      </div>
+
+      <div id="dev-panel-saltos" class="space-y-4">
+        <div id="current-stage-card" class="bg-gradient-to-br from-amber-50 to-orange-50 dark:from-night-800 dark:to-night-900 border border-amber-200/80 dark:border-amber-900/40 rounded-3xl p-5 space-y-3"></div>
+
+        <div class="bg-white dark:bg-night-900 p-4 rounded-3xl border border-slate-200/80 dark:border-night-800 space-y-2.5">
+          <h3 class="font-display font-bold text-sm flex items-center gap-2">
+            <i data-lucide="eye" class="w-4 h-4 text-brand-500"></i> Sinais de Sono (Precoces vs Tardios)
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <div class="p-3 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200/60 dark:border-emerald-900/40">
+              <strong class="text-emerald-700 dark:text-emerald-300 block mb-1">Sinais Precoces (Hora ideal!)</strong>
+              Olhar distante, sobrancelhas avermelhadas, diminuir o ritmo, virar o rosto de estímulos.
+            </div>
+            <div class="p-3 rounded-2xl bg-rose-50/80 dark:bg-rose-950/30 border border-rose-200/60 dark:border-rose-900/40">
+              <strong class="text-rose-700 dark:text-rose-300 block mb-1">Sinais Tardios (Exaustão)</strong>
+              Bocejos repetidos, esfregar olhos/orelhas, choro irritado, arqueamento das costas.
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-night-900 p-4 rounded-3xl border border-slate-200/80 dark:border-night-800 space-y-2.5">
+          <h3 class="font-display font-bold text-sm">Tabela de Janelas de Vigília (0–24+ meses)</h3>
+          <div id="age-guide-list" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <div id="dev-panel-crescimento" class="hidden space-y-4">
+        <form onsubmit="saveGrowthRecord(event)" class="bg-white dark:bg-night-900 p-4 rounded-3xl border border-slate-200/80 dark:border-night-800 space-y-3">
+          <h3 class="font-display font-bold text-sm">Registrar Medidas do Bebê</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div>
+              <label class="text-[10px] font-bold text-slate-400 uppercase">Data</label>
+              <input type="date" id="growth-date" required class="w-full rounded-xl bg-slate-50 dark:bg-night-800 border border-slate-200 dark:border-night-700 px-2.5 py-2 text-xs" />
+            </div>
+            <div>
+              <label class="text-[10px] font-bold text-slate-400 uppercase">Peso (kg)</label>
+              <input type="number" step="0.01" id="growth-weight" placeholder="Ex: 6.45" required class="w-full rounded-xl bg-slate-50 dark:bg-night-800 border border-slate-200 dark:border-night-700 px-2.5 py-2 text-xs font-bold" />
+            </div>
+            <div>
+              <label class="text-[10px] font-bold text-slate-400 uppercase">Altura (cm)</label>
+              <input type="number" step="0.1" id="growth-height" placeholder="Ex: 62.5" class="w-full rounded-xl bg-slate-50 dark:bg-night-800 border border-slate-200 dark:border-night-700 px-2.5 py-2 text-xs font-bold" />
+            </div>
+            <div>
+              <label class="text-[10px] font-bold text-slate-400 uppercase">Perím. Cef. (cm)</label>
+              <input type="number" step="0.1" id="growth-head" placeholder="Ex: 41.0" class="w-full rounded-xl bg-slate-50 dark:bg-night-800 border border-slate-200 dark:border-night-700 px-2.5 py-2 text-xs font-bold" />
+            </div>
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs">
+            Adicionar Medição
+          </button>
+        </form>
+
+        <div class="bg-white dark:bg-night-900 p-4 rounded-3xl border border-slate-200/80 dark:border-night-800">
+          <h4 class="font-display font-bold text-sm mb-2">Evolução de Peso (kg)</h4>
+          <div class="relative h-56 w-full">
+            <canvas id="growthChart"></canvas>
+          </div>
+        </div>
+
+        <div id="growth-history-list" class="space-y-2"></div>
+      </div>
+
+      <div id="dev-panel-estoque" class="hidden space-y-4">
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-gradient-to-br from-sky-500 to-blue-600 text-white p-4 rounded-3xl shadow-md">
+            <span class="text-xs font-bold uppercase text-sky-100">Geladeira</span>
+            <p id="milk-fridge-total" class="font-display font-extrabold text-3xl mt-1">0 ml</p>
+            <span class="text-[11px] text-sky-100">Consumir em até 3–4 dias</span>
+          </div>
+          <div class="bg-gradient-to-br from-indigo-600 to-purple-700 text-white p-4 rounded-3xl shadow-md">
+            <span class="text-xs font-bold uppercase text-indigo-100">Congelador / Freezer</span>
+            <p id="milk-freezer-total" class="font-display font-extrabold text-3xl mt-1">0 ml</p>
+            <span class="text-[11px] text-indigo-100">Validade média de 3–6 meses</span>
+          </div>
+        </div>
+
+        <form onsubmit="addMilkStashManual(event)" class="bg-white dark:bg-night-900 p-4 rounded-3xl border border-slate-200/80 dark:border-night-800 space-y-3">
+          <h3 class="font-display font-bold text-sm">Ajustar Estoque Manualmente</h3>
+          <div class="grid grid-cols-3 gap-2">
+            <select id="stash-location" class="rounded-xl bg-slate-50 dark:bg-night-800 border border-slate-200 dark:border-night-700 px-2.5 py-2 text-xs font-bold">
+              <option value="fridge">Geladeira</option>
+              <option value="freezer">Freezer</option>
+            </select>
+            <input type="number" id="stash-ml" placeholder="Volume (ml)" min="5" max="2000" required class="rounded-xl bg-slate-50 dark:bg-night-800 border border-slate-200 dark:border-night-700 px-3 py-2 text-xs font-bold" />
+            <select id="stash-action" class="rounded-xl bg-slate-50 dark:bg-night-800 border border-slate-200 dark:border-night-700 px-2.5 py-2 text-xs font-bold">
+              <option value="add">+ Guardar</option>
+              <option value="use">- Usar</option>
+            </select>
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs">
+            Atualizar Estoque
+          </button>
+        </form>
+
+        <div id="milk-stash-logs" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- Aba Conta, Família & Sincronização -->
+    <section id="view-conta" class="hidden space-y-4">
+      <div class="bg-white dark:bg-night-900 p-5 rounded-3xl border border-slate-200/80 dark:border-night-800 shadow-sm space-y-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-300">
+              Sincronização em Tempo Real
+            </span>
+            <h2 class="font-display font-extrabold text-lg mt-1">Espaço da Família (Nuvem)</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Conecte com sua conta Google/Gmail e compartilhe o código com seu parceiro(a) ou babá.</p>
+          </div>
+          <div class="w-10 h-10 rounded-2xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+            <i data-lucide="cloud" class="w-5 h-5"></i>
+          </div>
+        </div>
+
+        <div id="auth-user-box" class="p-3.5 rounded-2xl bg-slate-50 dark:bg-night-950 border border-slate-200/70 dark:border-night-800 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0 flex-1">
+            <div id="user-avatar-circle" class="w-10 h-10 rounded-full bg-brand-600 text-white font-bold flex items-center justify-center shrink-0">
+              C
+            </div>
+            <div class="min-w-0 flex-1">
+              <label for="caregiver-name-input" class="text-[10px] font-bold uppercase text-slate-400 block">Seu Nome nos Registros</label>
+              <input id="caregiver-name-input" type="text" onchange="updateCaregiverName(this.value)" placeholder="Ex: Mamãe, Papai, Vovó" class="w-full bg-transparent font-bold text-sm text-slate-800 dark:text-slate-100 focus:outline-none truncate" />
+              <p id="auth-user-email" class="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium truncate">Sincronização direta ativa sem login Google</p>
+            </div>
+          </div>
+          <button type="button" onclick="forceCloudSyncNow()" class="px-3.5 py-2 rounded-xl bg-brand-50 dark:bg-brand-950 border border-brand-200 dark:border-brand-800 text-brand-700 dark:text-brand-300 text-xs font-bold shadow-sm hover:bg-brand-100 transition shrink-0 flex items-center gap-1.5">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Sincronizar
+          </button>
+        </div>
+
+        <div class="space-y-2.5 pt-1">
+          <label class="text-xs font-bold text-slate-600 dark:text-slate-300 block">Código de Convite da Família</label>
+          <div class="flex gap-2">
+            <input id="family-code-input" type="text" placeholder="Ex: FAM-8492" class="flex-1 uppercase font-mono font-bold tracking-wider rounded-2xl bg-slate-50 dark:bg-night-800 border border-slate-200 dark:border-night-700 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            <button type="button" onclick="joinFamilySpace()" class="px-4 py-2.5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs shrink-0">
+              Conectar
+            </button>
+            <button type="button" onclick="copyFamilyInvite()" title="Copiar convite" class="p-2.5 rounded-2xl bg-slate-100 dark:bg-night-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 shrink-0">
+              <i data-lucide="copy" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-400">
+            Envie este código para o outro cuidador digitar aqui. Todas as atualizações serão sincronizadas instantaneamente.
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-night-900 p-5 rounded-3xl border border-slate-200/80 dark:border-night-800 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-display font-bold text-base">Perfis de Bebês</h3>
+          <button type="button" onclick="openAddBabyModal()" class="px-3 py-1.5 rounded-xl bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300 text-xs font-bold flex items-center gap-1">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i> Novo Bebê
+          </button>
+        </div>
+        <div id="babies-list-container" class="space-y-2"></div>
+      </div>
+
+      <div class="bg-white dark:bg-night-900 p-5 rounded-3xl border border-slate-200/80 dark:border-night-800 shadow-sm space-y-3">
+        <h3 class="font-display font-bold text-base">Backup &amp; Segurança</h3>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="exportBackupJSON()" class="py-3 px-3 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-bold text-xs flex items-center justify-center gap-1.5 border border-indigo-200/70 dark:border-indigo-800">
+            <i data-lucide="download" class="w-4 h-4"></i> Exportar JSON
+          </button>
+          <label class="py-3 px-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-bold text-xs flex items-center justify-center gap-1.5 border border-emerald-200/70 dark:border-emerald-800 cursor-pointer">
+            <i data-lucide="upload" class="w-4 h-4"></i> Importar JSON
+            <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden" />
+          </label>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Botão do assistente virtual -->
+  <button type="button" onclick="toggleAIChatDrawer()" title="Assistente Virtual de Rotina" class="fixed bottom-20 right-4 z-30 w-13 h-13 p-3.5 rounded-full bg-gradient-to-tr from-brand-600 to-indigo-600 text-white shadow-xl shadow-brand-600/30 hover:scale-105 active:scale-95 transition flex items-center justify-center">
+    <i data-lucide="sparkles" class="w-6 h-6"></i>
+  </button>
+
+  <!-- Navegação inferior -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-night-900/95 backdrop-blur-md border-t border-slate-200/80 dark:border-night-800 px-1 py-1.5">
+    <div class="max-w-2xl mx-auto grid grid-cols-5 gap-0.5">
+      <button type="button" onclick="switchTab('inicio')" id="nav-inicio" class="tab-active flex flex-col items-center justify-center py-1 rounded-2xl transition">
+        <i data-lucide="home" class="w-5 h-5 mb-0.5"></i>
+        <span class="text-[10px] font-bold">Início</span>
+      </button>
+      <button type="button" onclick="switchTab('estatisticas')" id="nav-estatisticas" class="text-slate-400 dark:text-slate-500 flex flex-col items-center justify-center py-1 rounded-2xl transition">
+        <i data-lucide="bar-chart-2" class="w-5 h-5 mb-0.5"></i>
+        <span class="text-[10px] font-bold">Estatísticas</span>
+      </button>
+      <button type="button" onclick="switchTab('timeline')" id="nav-timeline" class="text-slate-400 dark:text-slate-500 flex flex-col items-center justify-center py-1 rounded-2xl transition">
+        <i data-lucide="list-ordered" class="w-5 h-5 mb-0.5"></i>
+        <span class="text-[10px] font-bold">Linha do tem...</span>
+      </button>
+      <button type="button" onclick="switchTab('desenvolvimento')" id="nav-desenvolvimento" class="text-slate-400 dark:text-slate-500 flex flex-col items-center justify-center py-1 rounded-2xl transition">
+        <i data-lucide="baby" class="w-5 h-5 mb-0.5"></i>
+        <span class="text-[10px] font-bold">Desenvolvim...</span>
+      </button>
+      <button type="button" onclick="switchTab('conta')" id="nav-conta" class="text-slate-400 dark:text-slate-500 flex flex-col items-center justify-center py-1 rounded-2xl transition">
+        <i data-lucide="user-circle" class="w-5 h-5 mb-0.5"></i>
+        <span class="text-[10px] font-bold">Conta</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Modal de registro de atividades -->
+  <div id="record-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white dark:bg-night-900 w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 space-y-4 border border-slate-200 dark:border-night-800 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div id="modal-act-icon-box" class="w-11 h-11 rounded-2xl flex items-center justify-center text-white shadow-sm">
+            <i id="modal-act-icon" data-lucide="moon" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 id="modal-act-title" class="font-display font-extrabold text-lg leading-tight">Atividade</h3>
+            <p id="modal-act-last" class="text-[11px] text-slate-400">Última: Nunca</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal('record-modal')" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-night-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="modal-act-body" class="space-y-3.5"></div>
+    </div>
+  </div>
+
+  <!-- Modal de perfil do bebê -->
+  <div id="baby-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white dark:bg-night-900 w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 space-y-4 border border-slate-200 dark:border-night-800 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 id="baby-modal-title" class="font-display font-extrabold text-lg">Perfil do Bebê</h3>
+        <button type="button" onclick="closeModal('baby-modal')" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-night-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form onsubmit="saveBabyForm(event)" class="space-y-3.5">
+        <input type="hidden" id="edit-baby-id" />
+        <div>
+          <label class="block text-xs font-bold text-slate-500 mb-1">Nome do Bebê</label>
+          <input id="edit-baby-name" type="text" required placeholder="Ex: Joshua, Maya..." class="w-full rounded-2xl bg-slate-50 dark:bg-night-800 border border-slate-200 dark:border-night-700 px-4 py-2.5 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-500 mb-1">Data de Nascimento</label>
+          <input id="edit-baby-dob" type="date" required onchange="suggestWakeOnBabyForm()" class="w-full rounded-2xl bg-slate-50 dark:bg-night-800 border border-slate-200 dark:border-night-700 px-4 py-2.5 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-500 mb-1">Janela de Vigília Base (minutos)</label>
+          <input id="edit-baby-wake" type="number" min="20" max="480" step="5" required class="w-full rounded-2xl bg-slate-50 dark:bg-night-800 border border-slate-200 dark:border-night-700 px-4 py-2.5 text-sm" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-lg">
+          Salvar Perfil
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal contador de contrações -->
+  <div id="contraction-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white dark:bg-night-900 w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 space-y-4 border border-slate-200 dark:border-night-800 shadow-2xl max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-extrabold text-lg flex items-center gap-2">
+          <i data-lucide="heart-pulse" class="w-5 h-5 text-rose-500"></i> Contador de Contrações
+        </h3>
+        <button type="button" onclick="closeModal('contraction-modal')" class="p-2 rounded-xl text-slate-400">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="text-center p-5 rounded-3xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200/70 dark:border-rose-900/40 space-y-3">
+        <p id="contraction-clock" class="font-display font-extrabold text-4xl text-rose-600 dark:text-rose-400">00:00</p>
+        <button type="button" id="contraction-toggle-btn" onclick="toggleContractionTimer()" class="w-full py-3.5 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm shadow-md">
+          Iniciar Contração
+        </button>
+      </div>
+      <div id="contractions-list" class="space-y-2 max-h-48 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- Painel do assistente de rotina -->
+  <div id="ai-chat-drawer" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white dark:bg-night-900 w-full max-w-md h-[82vh] rounded-t-3xl sm:rounded-3xl border border-slate-200 dark:border-night-800 shadow-2xl flex flex-col overflow-hidden">
+      <div class="p-4 border-b border-slate-100 dark:border-night-800 flex items-center justify-between bg-brand-50/70 dark:bg-night-800">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center">
+            <i data-lucide="bot" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-sm">Assistente de Sono &amp; Rotina</h3>
+            <p class="text-[10px] text-slate-500 dark:text-slate-400">Contextualizado com os dados da família</p>
+          </div>
+        </div>
+        <button type="button" onclick="toggleAIChatDrawer()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-200/50">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="ai-chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+
+      <div class="px-3 py-2 border-t border-slate-100 dark:border-night-800 flex gap-1.5 overflow-x-auto no-scrollbar">
+        <button type="button" onclick="sendAIPrompt('Analise o sono e a rotina de hoje')" class="shrink-0 text-[11px] px-3 py-1.5 rounded-full bg-brand-50 dark:bg-night-800 text-brand-700 dark:text-brand-300 font-semibold">Analisar dia de hoje</button>
+        <button type="button" onclick="sendAIPrompt('Como ajustar as sonecas curtas?')" class="shrink-0 text-[11px] px-3 py-1.5 rounded-full bg-brand-50 dark:bg-night-800 text-brand-700 dark:text-brand-300 font-semibold">Sonecas curtas</button>
+        <button type="button" onclick="sendAIPrompt('Dicas de introdução alimentar segura')" class="shrink-0 text-[11px] px-3 py-1.5 rounded-full bg-brand-50 dark:bg-night-800 text-brand-700 dark:text-brand-300 font-semibold">Sólidos e alergênicos</button>
+      </div>
+
+      <form onsubmit="handleAIChatSubmit(event)" class="p-3 border-t border-slate-200/80 dark:border-night-800 flex gap-2">
+        <input id="ai-chat-input" type="text" placeholder="Pergunte sobre sono, saltos, alimentação..." class="flex-1 bg-slate-50 dark:bg-night-800 border border-slate-200 dark:border-night-700 rounded-2xl px-3.5 py-2 text-xs sm:text-sm focus:outline-none" />
+        <button type="submit" id="ai-chat-send" class="p-2.5 rounded-2xl bg-brand-600 text-white">
+          <i data-lucide="send" class="w-4 h-4"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Lógica principal e sincronização em nuvem -->
+  <script type="module">
+    const ACTIVITIES = [
+      { id: 'breastfeeding', label: 'Amamentação', icon: 'heart', bg: 'bg-pink-500', hex: '#ec4899', mode: 'timer_side', groupDefault: 'Alimentação' },
+      { id: 'bottle', label: 'Mamadeira', icon: 'milk', bg: 'bg-sky-500', hex: '#0ea5e9', mode: 'volume', unit: 'ml', step: 10, defaultVal: 120, groupDefault: 'Alimentação' },
+      { id: 'diaper', label: 'Fralda', icon: 'baby', bg: 'bg-emerald-500', hex: '#10b981', mode: 'diaper', groupDefault: 'Higiene' },
+      { id: 'sleep', label: 'Dormindo', icon: 'moon', bg: 'bg-lime-600', hex: '#65a30d', mode: 'sleep', groupDefault: 'Sono' },
+      { id: 'food', label: 'Comida', icon: 'utensils', bg: 'bg-amber-500', hex: '#f59e0b', mode: 'food', unit: 'g', step: 10, defaultVal: 60, groupDefault: 'Alimentação' },
+      { id: 'pumping', label: 'Ordenhar leite', icon: 'droplets', bg: 'bg-purple-600', hex: '#9333ea', mode: 'pumping', unit: 'ml', step: 10, defaultVal: 90, groupDefault: 'Alimentação' },
+      { id: 'drink', label: 'Bebida', icon: 'cup-soda', bg: 'bg-cyan-500', hex: '#06b6d4', mode: 'volume', unit: 'ml', step: 10, defaultVal: 50, groupDefault: 'Alimentação' },
+      { id: 'bath', label: 'Banho', icon: 'bath', bg: 'bg-blue-600', hex: '#2563eb', mode: 'quick_note', groupDefault: 'Higiene' },
+      { id: 'potty', label: 'Penico', icon: 'sparkles', bg: 'bg-rose-600', hex: '#e11d48', mode: 'potty', groupDefault: 'Higiene' },
+      { id: 'brushing', label: 'Escovação dental', icon: 'smile', bg: 'bg-yellow-500', hex: '#eab308', mode: 'quick_note', groupDefault: 'Higiene' },
+      { id: 'meds', label: 'Medicamentos', icon: 'pill', bg: 'bg-red-500', hex: '#ef4444', mode: 'meds', groupDefault: 'Saúde' },
+      { id: 'temp', label: 'Temperatura', icon: 'thermometer', bg: 'bg-red-600', hex: '#dc2626', mode: 'temp', groupDefault: 'Saúde' },
+      { id: 'doctor', label: 'Consulta médica', icon: 'stethoscope', bg: 'bg-teal-500', hex: '#14b8a6', mode: 'reaction_note', groupDefault: 'Saúde' },
+      { id: 'vaccine', label: 'Vacinação', icon: 'syringe', bg: 'bg-violet-500', hex: '#8b5cf6', mode: 'vaccine', groupDefault: 'Saúde' },
+      { id: 'symptom', label: 'Sintoma', icon: 'activity', bg: 'bg-orange-500', hex: '#f97316', mode: 'symptom', groupDefault: 'Saúde' },
+      { id: 'crying', label: 'Choro', icon: 'frown', bg: 'bg-emerald-600', hex: '#059669', mode: 'timer_only', groupDefault: 'Comportamento' },
+      { id: 'tummy', label: 'Deitado de bruços', icon: 'accessibility', bg: 'bg-amber-600', hex: '#d97706', mode: 'timer_reaction', groupDefault: 'Desenvolvimento' },
+      { id: 'walk', label: 'Passeio ao ar livre', icon: 'sun', bg: 'bg-slate-500', hex: '#64748b', mode: 'timer_only', groupDefault: 'Rotina' },
+      { id: 'play', label: 'Hora de brincar', icon: 'blocks', bg: 'bg-yellow-600', hex: '#ca8a04', mode: 'timer_reaction', groupDefault: 'Desenvolvimento' },
+      { id: 'other', label: 'Outras atividades', icon: 'pen-tool', bg: 'bg-stone-600', hex: '#57534e', mode: 'other', groupDefault: 'Rotina' }
+    ];
+
+    const AGE_GUIDES = [
+      { minM: 0, maxM: 1, label: '0 a 1 mês (Recém-nascido)', wakeMin: 45, wakeText: '45 a 60 min', naps: '4 a 6 sonecas', sleepTotal: '14–17h', leap: 'Exterogestação e 1º salto (5ª semana): sentidos mais aguçados, busca por colo e sucção frequente.' },
+      { minM: 1, maxM: 2, label: '1 a 2 meses', wakeMin: 60, wakeText: '1h a 1h 15m', naps: '4 a 5 sonecas', sleepTotal: '14–16h', leap: 'Salto das 8 semanas (Padrões): percepção de luzes, sombras e movimentos.' },
+      { minM: 2, maxM: 3, label: '2 a 3 meses', wakeMin: 75, wakeText: '1h 15m a 1h 30m', naps: '4 sonecas', sleepTotal: '14–16h', leap: 'Salto das 12 semanas (Transições Suaves): sorriso social e início da regulação de melatonina.' },
+      { minM: 3, maxM: 5, label: '3 a 4 meses', wakeMin: 105, wakeText: '1h 30m a 2h', naps: '3 a 4 sonecas', sleepTotal: '13–15h', leap: 'Regressão dos 4 meses (19ª semana): amadurecimento dos ciclos de sono de 45 min.' },
+      { minM: 5, maxM: 7, label: '5 a 6 meses', wakeMin: 135, wakeText: '2h a 2h 30m', naps: '3 sonecas', sleepTotal: '13–15h', leap: 'Salto das 26 semanas (Relações): rolar, sentar com apoio e introdução alimentar.' },
+      { minM: 7, maxM: 9, label: '7 a 8 meses', wakeMin: 165, wakeText: '2h 30m a 3h', naps: '2 a 3 sonecas', sleepTotal: '12–14h', leap: 'Transição para 2 sonecas e angústia da separação (37ª semana).' },
+      { minM: 9, maxM: 12, label: '9 a 11 meses', wakeMin: 195, wakeText: '3h a 3h 30m', naps: '2 sonecas', sleepTotal: '12–14h', leap: 'Salto das 46 semanas (Sequências): ficar em pé com apoio e pinça fina.' },
+      { minM: 12, maxM: 18, label: '12 a 17 meses', wakeMin: 240, wakeText: '3h 30m a 4h 30m', naps: '1 a 2 sonecas', sleepTotal: '11–14h', leap: 'Primeiros passos e transição gradual para 1 soneca após o almoço.' },
+      { minM: 18, maxM: 48, label: '18 a 24+ meses', wakeMin: 300, wakeText: '4h 30m a 5h 30m', naps: '1 soneca', sleepTotal: '11–14h', leap: 'Autonomia crescente e necessidade de ritual previsível antes de dormir.' }
+    ];
+
+    const LOCAL_KEY = 'nana_rotina_pwa_v1';
+    const RTDB_BASE_URL = 'https://nana-rotina-default-rtdb.firebaseio.com';
+    const SYNC_POLL_INTERVAL_MS = 4000;
+
+    let caregiverName = 'Cuidador';
+    let syncStatus = 'syncing'; // 'live' | 'syncing' | 'offline' | 'error'
+    let syncTimerId = null;
+    let isSyncingNow = false;
+    let lastRemoteUpdatedAt = '';
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function defaultBirthDate(daysAgo) {
+      const d = new Date();
+      d.setDate(d.getDate() - daysAgo);
+      return toDateStr(d);
+    }
+
+    function generateDemoRecords(babyId) {
+      const now = new Date();
+      const recs = [];
+      const nightStart = new Date(now);
+      nightStart.setDate(nightStart.getDate() - 1);
+      nightStart.setHours(20, 30, 0, 0);
+      const nightEnd = new Date(now);
+      nightEnd.setHours(6, 45, 0, 0);
+
+      if (now > nightEnd) {
+        recs.push({
+          id: 'r-demo-1', babyId, activityId: 'sleep', subType: 'night',
+          startTime: nightStart.toISOString(), endTime: nightEnd.toISOString(),
+          durationMinutes: 615, group: 'Sono', notes: 'Sono noturno tranquilo', authorName: 'Você'
+        });
+        const f1 = new Date(now); f1.setHours(7, 10, 0, 0);
+        recs.push({
+          id: 'r-demo-2', babyId, activityId: 'breastfeeding', subType: 'left',
+          startTime: f1.toISOString(), endTime: new Date(f1.getTime() + 18 * 60000).toISOString(),
+          durationMinutes: 18, group: 'Alimentação', notes: 'Mamou super bem', authorName: 'Você'
+        });
+        const d1 = new Date(now); d1.setHours(7, 35, 0, 0);
+        recs.push({
+          id: 'r-demo-3', babyId, activityId: 'diaper', subType: 'wet',
+          startTime: d1.toISOString(), group: 'Higiene', notes: '', authorName: 'Você'
+        });
+      }
+
+      for (let i = 1; i <= 6; i++) {
+        const day = new Date(now); day.setDate(day.getDate() - i);
+        const sN = new Date(day); sN.setHours(20, 0, 0, 0);
+        const eN = new Date(day); eN.setDate(eN.getDate() + 1); eN.setHours(6, 30, 0, 0);
+        recs.push({
+          id: `r-h-n-${i}`, babyId, activityId: 'sleep', subType: 'night',
+          startTime: sN.toISOString(), endTime: eN.toISOString(), durationMinutes: 610 + (i % 3) * 20,
+          group: 'Sono', notes: '', authorName: 'Você'
+        });
+        const sD = new Date(day); sD.setHours(9, 30, 0, 0);
+        const eD = new Date(day); eD.setHours(11, 15, 0, 0);
+        recs.push({
+          id: `r-h-d-${i}`, babyId, activityId: 'sleep', subType: 'nap',
+          startTime: sD.toISOString(), endTime: eD.toISOString(), durationMinutes: 105 + (i % 2) * 30,
+          group: 'Sono', notes: '', authorName: 'Você'
+        });
+        const bD = new Date(day); bD.setHours(13, 0, 0, 0);
+        recs.push({
+          id: `r-h-b-${i}`, babyId, activityId: 'bottle', value: 120 + (i % 2) * 30, unit: 'ml',
+          startTime: bD.toISOString(), group: 'Alimentação', notes: '', authorName: 'Você'
+        });
+      }
+      return recs;
+    }
+
+    function createInitialState() {
+      const babyId = 'baby-1';
+      return {
+        familyCode: 'FAM-8973',
+        darkMode: false,
+        selectedDate: toDateStr(new Date()),
+        activeBabyId: babyId,
+        babies: [
+          {
+            id: babyId,
+            name: 'Joshua',
+            dob: defaultBirthDate(120),
+            wakeWindowMinutes: 105,
+            napSchedule: 'auto'
+          }
+        ],
+        activeTimer: null,
+        contractionTimer: null,
+        contractions: [],
+        records: generateDemoRecords(babyId),
+        growthRecords: [
+          { id: 'g-1', babyId, date: defaultBirthDate(90), weight: 4.5, height: 55, head: 37.5 },
+          { id: 'g-2', babyId, date: defaultBirthDate(60), weight: 5.6, height: 59, head: 39.2 },
+          { id: 'g-3', babyId, date: defaultBirthDate(30), weight: 6.4, height: 62, head: 40.8 },
+          { id: 'g-4', babyId, date: defaultBirthDate(2), weight: 7.1, height: 64.5, head: 41.9 }
+        ],
+        milkStash: {
+          fridgeMl: 180,
+          freezerMl: 450,
+          logs: [
+            { id: 'st-1', date: new Date().toISOString(), location: 'fridge', ml: 180, action: 'add', note: 'Ordenha da manhã' }
+          ]
+        },
+        chatHistory: [
+          { role: 'model', text: 'Olá! Sou seu Assistente de Sono & Rotina. Acompanho os registros da família para ajudar com sonecas, alimentação e desenvolvimento. Como posso ajudar?' }
+        ]
+      };
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(LOCAL_KEY);
+        if (!raw) return createInitialState();
+        const parsed = JSON.parse(raw);
+        if (parsed.caregiverName) caregiverName = parsed.caregiverName;
+        return { ...createInitialState(), ...parsed };
+      } catch (e) {
+        return createInitialState();
+      }
+    }
+
+    let state = loadLocalState();
+
+    function getFamilyEndpoint(code = state.familyCode) {
+      const cleanCode = (code || 'FAM-8973').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+      return `${RTDB_BASE_URL}/families/${cleanCode}.json`;
+    }
+
+    async function pushStateToRealtimeDB(forceOverwrite = false) {
+      if (!navigator.onLine) {
+        syncStatus = 'offline';
+        updateSyncStatusUI();
+        return;
+      }
+
+      isSyncingNow = true;
+      syncStatus = 'syncing';
+      updateSyncStatusUI();
+
+      try {
+        const updatedAt = new Date().toISOString();
+        const payload = {
+          familyCode: (state.familyCode || 'FAM-8973').trim().toUpperCase(),
+          babies: state.babies,
+          records: state.records.slice(-500),
+          growthRecords: state.growthRecords,
+          milkStash: state.milkStash,
+          updatedAt,
+          updatedBy: caregiverName || 'Cuidador'
+        };
+
+        const res = await fetch(getFamilyEndpoint(), {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+
+        lastRemoteUpdatedAt = updatedAt;
+        syncStatus = 'live';
+      } catch (err) {
+        console.error('Erro ao enviar para Firebase Realtime Database:', err);
+        syncStatus = 'error';
+      } finally {
+        isSyncingNow = false;
+        updateSyncStatusUI();
+      }
+    }
+
+    async function pullStateFromRealtimeDB(showFeedback = false) {
+      if (!navigator.onLine) {
+        syncStatus = 'offline';
+        updateSyncStatusUI();
+        if (showFeedback) showToast('Sem conexão com a internet no momento.', 'error');
+        return;
+      }
+
+      if (isSyncingNow) return;
+      isSyncingNow = true;
+      syncStatus = 'syncing';
+      updateSyncStatusUI();
+
+      try {
+        const res = await fetch(`${getFamilyEndpoint()}?t=${Date.now()}`, {
+          method: 'GET',
+          cache: 'no-store'
+        });
+
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+
+        const remoteData = await res.json();
+
+        if (!remoteData) {
+          // Ainda não existe registro na nuvem para esse código: publica o estado atual
+          await pushStateToRealtimeDB(true);
+          if (showFeedback) showToast(`Espaço ${state.familyCode} criado na nuvem!`);
+          return;
+        }
+
+        const remoteUpdatedAt = remoteData.updatedAt || '';
+        const hasNewRemoteData = remoteUpdatedAt && remoteUpdatedAt !== lastRemoteUpdatedAt;
+
+        if (hasNewRemoteData || !lastRemoteUpdatedAt) {
+          lastRemoteUpdatedAt = remoteUpdatedAt;
+          if (Array.isArray(remoteData.babies) && remoteData.babies.length > 0) {
+            state.babies = remoteData.babies;
+          }
+          if (Array.isArray(remoteData.records)) {
+            state.records = remoteData.records;
+          }
+          if (Array.isArray(remoteData.growthRecords)) {
+            state.growthRecords = remoteData.growthRecords;
+          }
+          if (remoteData.milkStash) {
+            state.milkStash = remoteData.milkStash;
+          }
+          if (!state.babies.find(b => b.id === state.activeBabyId)) {
+            state.activeBabyId = state.babies[0].id;
+          }
+
+          localStorage.setItem(LOCAL_KEY, JSON.stringify({ ...state, caregiverName }));
+          refreshAllViews();
+          if (showFeedback) {
+            showToast(`Sincronizado com ${state.familyCode}!`);
+          }
+        }
+
+        syncStatus = 'live';
+      } catch (err) {
+        console.error('Erro ao buscar dados do Firebase Realtime Database:', err);
+        syncStatus = 'error';
+        if (showFeedback) showToast('Não foi possível sincronizar agora.', 'error');
+      } finally {
+        isSyncingNow = false;
+        updateSyncStatusUI();
+      }
+    }
+
+    function startRealtimeSyncLoop() {
+      if (syncTimerId) clearInterval(syncTimerId);
+      pullStateFromRealtimeDB(false);
+      syncTimerId = setInterval(() => {
+        if (document.visibilityState === 'visible') {
+          pullStateFromRealtimeDB(false);
+        }
+      }, SYNC_POLL_INTERVAL_MS);
+
+      window.addEventListener('online', () => {
+        syncStatus = 'syncing';
+        updateSyncStatusUI();
+        pullStateFromRealtimeDB(false);
+      });
+
+      window.addEventListener('offline', () => {
+        syncStatus = 'offline';
+        updateSyncStatusUI();
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          pullStateFromRealtimeDB(false);
+        }
+      });
+    }
+
+    async function persistState(pushToCloud = true) {
+      try {
+        localStorage.setItem(LOCAL_KEY, JSON.stringify({ ...state, caregiverName }));
+      } catch (e) {}
+
+      if (pushToCloud) {
+        await pushStateToRealtimeDB(true);
+      }
+    }
+
+    window.updateCaregiverName = function (val) {
+      caregiverName = (val || '').trim() || 'Cuidador';
+      persistState(false);
+      updateSyncStatusUI();
+      showToast(`Nome atualizado para "${caregiverName}"`);
+    };
+
+    window.forceCloudSyncNow = function () {
+      pullStateFromRealtimeDB(true);
+    };
+
+    window.joinFamilySpace = async function () {
+      const input = document.getElementById('family-code-input');
+      const code = input.value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+      if (!code || code.length < 4) {
+        showToast('Digite um código válido (ex: FAM-8973).', 'error');
+        return;
+      }
+      state.familyCode = code;
+      lastRemoteUpdatedAt = '';
+      localStorage.setItem(LOCAL_KEY, JSON.stringify({ ...state, caregiverName }));
+      await pullStateFromRealtimeDB(true);
+    };
+
+    window.copyFamilyInvite = function () {
+      const text = `Entre no nosso acompanhamento do bebê no Nana & Rotina usando o Código da Família: *${state.familyCode}*`;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Código da família copiado! Envie para o outro cuidador.');
+    };
+
+    function updateSyncStatusUI() {
+      const dot = document.getElementById('sync-dot');
+      const text = document.getElementById('sync-text');
+      const nameInput = document.getElementById('caregiver-name-input');
+      const emailEl = document.getElementById('auth-user-email');
+      const avatarEl = document.getElementById('user-avatar-circle');
+      const codeInput = document.getElementById('family-code-input');
+
+      if (codeInput && document.activeElement !== codeInput) {
+        codeInput.value = state.familyCode || 'FAM-8973';
+      }
+      if (nameInput && document.activeElement !== nameInput) {
+        nameInput.value = caregiverName || 'Cuidador';
+      }
+      if (avatarEl) {
+        avatarEl.textContent = (caregiverName || 'C')[0].toUpperCase();
+      }
+
+      if (syncStatus === 'live') {
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+        if (text) text.textContent = `Sincronizado (${state.familyCode})`;
+        if (emailEl) {
+          emailEl.className = 'text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold truncate';
+          emailEl.textContent = `Sincronizado em Tempo Real • Código ${state.familyCode}`;
+        }
+      } else if (syncStatus === 'syncing') {
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-sky-400 animate-pulse';
+        if (text) text.textContent = 'Sincronizando...';
+        if (emailEl) {
+          emailEl.className = 'text-[11px] text-sky-600 dark:text-sky-400 font-semibold truncate';
+          emailEl.textContent = `Sincronizando com ${state.familyCode}...`;
+        }
+      } else if (syncStatus === 'offline') {
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        if (text) text.textContent = 'Modo Local / Offline';
+        if (emailEl) {
+          emailEl.className = 'text-[11px] text-amber-600 dark:text-amber-400 font-semibold truncate';
+          emailEl.textContent = 'Modo Local / Offline (envia assim que voltar a internet)';
+        }
+      } else {
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-rose-500';
+        if (text) text.textContent = 'Erro de Conexão';
+        if (emailEl) {
+          emailEl.className = 'text-[11px] text-rose-600 dark:text-rose-400 font-semibold truncate';
+          emailEl.textContent = 'Erro de Conexão com a nuvem — toque em Sincronizar';
+        }
+      }
+    }
+
+    function getAuthorName() {
+      return caregiverName || 'Cuidador';
+    }
+        ],
+        activeTimer: null,
+        contractionTimer: null,
+        contractions: [],
+        records: generateDemoRecords(babyId),
+        growthRecords: [
+          { id: 'g-1', babyId, date: defaultBirthDate(90), weight: 4.5, height: 55, head: 37.5 },
+          { id: 'g-2', babyId, date: defaultBirthDate(60), weight: 5.6, height: 59, head: 39.2 },
+          { id: 'g-3', babyId, date: defaultBirthDate(30), weight: 6.4, height: 62, head: 40.8 },
+          { id: 'g-4', babyId, date: defaultBirthDate(2), weight: 7.1, height: 64.5, head: 41.9 }
+        ],
+        milkStash: {
+          fridgeMl: 180,
+          freezerMl: 450,
+          logs: [
+            { id: 'st-1', date: new Date().toISOString(), location: 'fridge', ml: 180, action: 'add', note: 'Ordenha da manhã' }
+          ]
+        },
+        chatHistory: [
+          { role: 'model', text: 'Olá! Sou seu Assistente de Sono & Rotina. Acompanho os registros da família para ajudar com sonecas, alimentação e desenvolvimento. Como posso ajudar?' }
+        ]
+      };
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(LOCAL_KEY);
+        if (!raw) return createInitialState();
+        return { ...createInitialState(), ...JSON.parse(raw) };
+      } catch (e) {
+        return createInitialState();
+      }
+    }
+
+    let state = loadLocalState();
+
+    async function persistState(pushToCloud = true) {
+      try {
+        localStorage.setItem(LOCAL_KEY, JSON.stringify(state));
+      } catch (e) {}
+
+      if (pushToCloud && firebaseDb && currentUser && state.familyCode) {
+        try {
+          const familyDocRef = doc(firebaseDb, 'artifacts', appId, 'public', 'data', 'families', state.familyCode.toUpperCase());
+          const payload = {
+            babies: state.babies,
+            records: state.records.slice(-400),
+            growthRecords: state.growthRecords,
+            milkStash: state.milkStash,
+            updatedAt: new Date().toISOString(),
+            updatedBy: currentUser.displayName || currentUser.email || 'Cuidador'
+          };
+          await setDoc(familyDocRef, payload, { merge: true });
+        } catch (err) {
+          console.error('Erro ao sincronizar na nuvem:', err);
+        }
+      }
+    }
+
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config === 'undefined') return;
+        const config = JSON.parse(__firebase_config);
+        const app = initializeApp(config);
+        firebaseAuth = getAuth(app);
+        firebaseDb = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(firebaseAuth, __initial_auth_token);
+        } else {
+          await signInAnonymously(firebaseAuth);
+        }
+
+        onAuthStateChanged(firebaseAuth, (user) => {
+          currentUser = user;
+          updateSyncStatusUI();
+          if (user && state.familyCode) {
+            subscribeToFamilyCloud(state.familyCode);
+          }
+        });
+      } catch (e) {
+        console.warn('Firebase em modo offline:', e);
+      }
+    }
+
+    function subscribeToFamilyCloud(code) {
+      if (!firebaseDb || !currentUser || !code) return;
+      if (unsubscribeFamily) unsubscribeFamily();
+
+      const cleanCode = code.trim().toUpperCase();
+      const familyDocRef = doc(firebaseDb, 'artifacts', appId, 'public', 'data', 'families', cleanCode);
+
+      unsubscribeFamily = onSnapshot(
+        familyDocRef,
+        (snap) => {
+          if (!snap.exists()) {
+            persistState(true);
+            return;
+          }
+          const data = snap.data();
+          if (data.babies && data.babies.length) state.babies = data.babies;
+          if (Array.isArray(data.records)) state.records = data.records;
+          if (Array.isArray(data.growthRecords)) state.growthRecords = data.growthRecords;
+          if (data.milkStash) state.milkStash = data.milkStash;
+
+          if (!state.babies.find(b => b.id === state.activeBabyId)) {
+            state.activeBabyId = state.babies[0].id;
+          }
+          localStorage.setItem(LOCAL_KEY, JSON.stringify(state));
+          updateSyncStatusUI();
+          refreshAllViews();
+        },
+        (error) => {
+          console.error('Erro no listener da família:', error);
+        }
+      );
+    }
+
+    window.signInWithGoogleAccount = async function () {
+      if (!firebaseAuth) {
+        showToast('Autenticação Google indisponível neste ambiente offline.', 'error');
+        return;
+      }
+      try {
+        const provider = new GoogleAuthProvider();
+        const result = await signInWithPopup(firebaseAuth, provider);
+        currentUser = result.user;
+        updateSyncStatusUI();
+        subscribeToFamilyCloud(state.familyCode);
+        showToast(`Conectado como ${currentUser.displayName || currentUser.email}!`);
+      } catch (e) {
+        showToast('Não foi possível abrir o popup do Google neste navegador. O código da família continua ativo!', 'error');
+      }
+    };
+
+    window.joinFamilySpace = function () {
+      const input = document.getElementById('family-code-input');
+      const code = input.value.trim().toUpperCase();
+      if (!code || code.length < 4) {
+        showToast('Digite um código válido (ex: FAM-8492).', 'error');
+        return;
+      }
+      state.familyCode = code;
+      persistState(false);
+      subscribeToFamilyCloud(code);
+      showToast(`Conectado ao Espaço da Família: ${code}`);
+    };
+
+    window.copyFamilyInvite = function () {
+      const text = `Entre no nosso acompanhamento do bebê no Nana & Rotina usando o Código da Família: *${state.familyCode}*`;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Código da família copiado! Envie para o outro cuidador.');
+    };
+
+    function updateSyncStatusUI() {
+      const dot = document.getElementById('sync-dot');
+      const text = document.getElementById('sync-text');
+      const nameEl = document.getElementById('auth-user-name');
+      const emailEl = document.getElementById('auth-user-email');
+      const avatarEl = document.getElementById('user-avatar-circle');
+      const codeInput = document.getElementById('family-code-input');
+
+      if (codeInput) codeInput.value = state.familyCode || '';
+
+      if (currentUser && !currentUser.isAnonymous) {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+        text.textContent = 'Nuvem Ativa';
+        nameEl.textContent = currentUser.displayName || 'Conta Google';
+        emailEl.textContent = currentUser.email || 'Sincronizado';
+        avatarEl.textContent = (currentUser.displayName || 'G')[0].toUpperCase();
+      } else if (currentUser) {
+        dot.className = 'w-2 h-2 rounded-full bg-sky-400';
+        text.textContent = state.familyCode;
+        nameEl.textContent = 'Cuidador Conectado';
+        emailEl.textContent = `Família ${state.familyCode} (Vincule Gmail acima)`;
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        text.textContent = 'Modo Local';
+      }
+    }
+
+    function getAuthorName() {
+      if (currentUser && currentUser.displayName) return currentUser.displayName.split(' ')[0];
+      if (currentUser && currentUser.email) return currentUser.email.split('@')[0];
+      return 'Você';
+    }
+
+    function getActiveBaby() {
+      return state.babies.find(b => b.id === state.activeBabyId) || state.babies[0];
+    }
+
+    function getBabyAgeInfo(dobStr) {
+      if (!dobStr) return { months: 0, weeks: 0, days: 0, label: 'Idade não definida', guide: AGE_GUIDES[0] };
+      const dob = new Date(dobStr + 'T00:00:00');
+      const now = new Date();
+      const days = Math.max(0, Math.floor((now - dob) / 86400000));
+      const weeks = Math.floor(days / 7);
+      const months = Math.floor(days / 30.4375);
+      const label = months < 1 ? `${days}d (Sem. ${weeks + 1})` : `${months}m ${days % 30}d (Sem. ${weeks})`;
+      const guide = AGE_GUIDES.find(g => months >= g.minM && months < g.maxM) || AGE_GUIDES[AGE_GUIDES.length - 1];
+      return { months, weeks, days, label, guide };
+    }
+
+    function formatHM(iso) {
+      return new Date(iso).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function formatDur(mins) {
+      const m = Math.max(0, Math.round(mins));
+      const h = Math.floor(m / 60);
+      const rem = m % 60;
+      return h === 0 ? `${rem}m` : `${h}h ${String(rem).padStart(2, '0')}m`;
+    }
+
+    function timeAgoShort(iso) {
+      if (!iso) return 'Nunca';
+      const diffMins = Math.floor((Date.now() - new Date(iso).getTime()) / 60000);
+      if (diffMins < 1) return 'Agora';
+      if (diffMins < 60) return `há ${diffMins}m`;
+      const h = Math.floor(diffMins / 60);
+      if (h < 24) return `há ${h}h`;
+      return `há ${Math.floor(h / 24)}d`;
+    }
+
+    window.showToast = function (msg, type = 'success') {
+      const box = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = `${type === 'error' ? 'bg-rose-600 text-white' : 'bg-slate-900 dark:bg-white text-white dark:text-slate-900'} px-4 py-3 rounded-2xl shadow-xl text-xs font-bold transition-all duration-300 pointer-events-auto`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 3000);
+    };
+
+    function renderActivitiesCarousel() {
+      const baby = getActiveBaby();
+      const babyRecs = state.records.filter(r => r.babyId === baby.id);
+      const container = document.getElementById('activities-carousel');
+
+      container.innerHTML = ACTIVITIES.map(act => {
+        const lastRec = babyRecs
+          .filter(r => r.activityId === act.id)
+          .sort((a, b) => new Date(b.startTime) - new Date(a.startTime))[0];
+        const badgeText = lastRec ? timeAgoShort(lastRec.endTime || lastRec.startTime) : '';
+
+        return `
+          <button type="button" onclick="openActivityModal('${act.id}')" class="flex flex-col items-center shrink-0 w-[68px] group focus:outline-none">
+            <div class="relative w-13 h-13 p-3.5 rounded-full ${act.bg} text-white shadow-md group-hover:scale-105 group-active:scale-95 transition flex items-center justify-center">
+              <i data-lucide="${act.icon}" class="w-6 h-6"></i>
+              ${badgeText ? `<span class="absolute -bottom-1.5 px-1.5 py-0.2 rounded-full bg-slate-900/90 dark:bg-slate-100 text-white dark:text-slate-900 text-[9px] font-extrabold shadow-sm whitespace-nowrap">${badgeText}</span>` : ''}
+            </div>
+            <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-200 mt-2 text-center leading-tight line-clamp-2">
+              ${act.label}
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderRuler24h() {
+      const baby = getActiveBaby();
+      const selDate = state.selectedDate || toDateStr(new Date());
+      const todayStr = toDateStr(new Date());
+
+      const dateObj = new Date(selDate + 'T12:00:00');
+      const labelEl = document.getElementById('home-date-label');
+      labelEl.textContent = selDate === todayStr
+        ? `Hoje, ${dateObj.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' })}`
+        : dateObj.toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: 'short' });
+
+      const track = document.getElementById('ruler-24h-track');
+      const dayStartMs = new Date(selDate + 'T00:00:00').getTime();
+      const dayEndMs = dayStartMs + 86400000;
+
+      const dayRecs = state.records.filter(r => {
+        if (r.babyId !== baby.id) return false;
+        const s = new Date(r.startTime).getTime();
+        const e = r.endTime ? new Date(r.endTime).getTime() : s + 15 * 60000;
+        return e >= dayStartMs && s <= dayEndMs;
+      });
+
+      let blocksHtml = '';
+      dayRecs.forEach(r => {
+        const act = ACTIVITIES.find(a => a.id === r.activityId) || ACTIVITIES[0];
+        const s = Math.max(dayStartMs, new Date(r.startTime).getTime());
+        const e = Math.min(dayEndMs, r.endTime ? new Date(r.endTime).getTime() : s + 12 * 60000);
+        const leftPct = ((s - dayStartMs) / 86400000) * 100;
+        const widthPct = Math.max(1.2, ((e - s) / 86400000) * 100);
+        blocksHtml += `<div title="${act.label} (${formatHM(r.startTime)})" style="left:${leftPct}%; width:${widthPct}%; background-color:${act.hex}" class="absolute top-0 bottom-0 opacity-85"></div>`;
+      });
+
+      if (selDate === todayStr) {
+        const nowPct = ((Date.now() - dayStartMs) / 86400000) * 100;
+        blocksHtml += `<div style="left:${nowPct}%" class="absolute top-0 bottom-0 w-0.5 bg-rose-600 z-10"><div class="w-2 h-2 rounded-full bg-rose-600 -ml-[3px] -mt-0.5"></div></div>`;
+      }
+
+      track.innerHTML = blocksHtml;
+    }
+
+    window.changeSelectedDate = function (deltaDays) {
+      const d = new Date((state.selectedDate || toDateStr(new Date())) + 'T12:00:00');
+      d.setDate(d.getDate() + deltaDays);
+      state.selectedDate = toDateStr(d);
+      persistState(false);
+      refreshAllViews();
+    };
+
+    window.onHomeDateChange = function (val) {
+      if (!val) return;
+      state.selectedDate = val;
+      persistState(false);
+      refreshAllViews();
+    };
+
+    window.updateNapScheduleMode = function (mode) {
+      const baby = getActiveBaby();
+      baby.napSchedule = mode;
+      persistState(true);
+      updateSweetSpotCard();
+    };
+
+    function updateSweetSpotCard() {
+      const baby = getActiveBaby();
+      document.getElementById('nap-schedule-select').value = baby.napSchedule || 'auto';
+
+      let baseWake = baby.wakeWindowMinutes || 90;
+      if (baby.napSchedule && baby.napSchedule !== 'auto') {
+        const map = { '4': 85, '3': 125, '2': 185, '1': 300 };
+        baseWake = map[baby.napSchedule] || baseWake;
+      }
+
+      const babySleeps = state.records
+        .filter(r => r.babyId === baby.id && r.activityId === 'sleep' && r.endTime)
+        .sort((a, b) => new Date(b.endTime) - new Date(a.endTime));
+
+      const adjTag = document.getElementById('sweetspot-adjustment-tag');
+      let effectiveWake = baseWake;
+
+      if (babySleeps.length > 0) {
+        const lastSleep = babySleeps[0];
+        if (lastSleep.subType === 'nap' && (lastSleep.durationMinutes || 0) < 45) {
+          effectiveWake = Math.max(35, baseWake - 15);
+          adjTag.classList.remove('hidden');
+          adjTag.textContent = `Soneca curta (${lastSleep.durationMinutes}m) → -15m vigília`;
+        } else {
+          adjTag.classList.add('hidden');
+        }
+      }
+
+      document.getElementById('wake-window-display').textContent = formatDur(effectiveWake);
+
+      if (state.activeTimer && state.activeTimer.activityId === 'sleep') {
+        document.getElementById('nap-prediction-title').textContent = `${baby.name} está dormindo agora`;
+        document.getElementById('nap-prediction-subtitle').textContent = `A próxima janela SweetSpot® será calculada ao acordar.`;
+        document.getElementById('last-wake-label').textContent = `Dormiu às ${formatHM(state.activeTimer.startTime)}`;
+        document.getElementById('nap-countdown-label').textContent = `Em sono`;
+        document.getElementById('wake-progress-bar').style.width = '100%';
+        return;
+      }
+
+      if (babySleeps.length === 0) {
+        document.getElementById('nap-prediction-title').textContent = `Comece a melhorar a rotina de sono!`;
+        document.getElementById('nap-prediction-subtitle').textContent = `Registre quando ${baby.name} acordou para calcular a próxima janela.`;
+        document.getElementById('last-wake-label').textContent = `Último despertar: --:--`;
+        document.getElementById('nap-countdown-label').textContent = `Sem registros`;
+        document.getElementById('wake-progress-bar').style.width = '0%';
+        return;
+      }
+
+      const wakeTime = new Date(babySleeps[0].endTime);
+      const targetNap = new Date(wakeTime.getTime() + effectiveWake * 60000);
+      const now = new Date();
+      const elapsed = (now - wakeTime) / 60000;
+      const rem = Math.round((targetNap - now) / 60000);
+      const pct = Math.min(100, Math.max(5, (elapsed / effectiveWake) * 100));
+
+      document.getElementById('last-wake-label').textContent = `Acordou às ${formatHM(wakeTime)}`;
+      document.getElementById('wake-progress-bar').style.width = `${pct}%`;
+
+      if (rem > 15) {
+        document.getElementById('nap-prediction-title').textContent = `Próxima soneca às ${formatHM(targetNap)}`;
+        document.getElementById('nap-prediction-subtitle').textContent = `Faltam ${formatDur(rem)} para o ponto ideal de sono.`;
+        document.getElementById('nap-countdown-label').textContent = `Em ${formatDur(rem)}`;
+      } else if (rem >= -10) {
+        document.getElementById('nap-prediction-title').textContent = `Janela ideal agora (${formatHM(targetNap)})`;
+        document.getElementById('nap-prediction-subtitle').textContent = `Observe os sinais de sono e inicie o ritual de acalmar.`;
+        document.getElementById('nap-countdown-label').textContent = `Hora ideal!`;
+      } else {
+        document.getElementById('nap-prediction-title').textContent = `Soneca prevista para ${formatHM(targetNap)}`;
+        document.getElementById('nap-prediction-subtitle').textContent = `Acordado há ${formatDur(elapsed)} (+${formatDur(Math.abs(rem))} além da janela).`;
+        document.getElementById('nap-countdown-label').textContent = `Passou ${formatDur(Math.abs(rem))}`;
+      }
+    }
+
+    window.handleMagicTextLog = function (e) {
+      e.preventDefault();
+      const input = document.getElementById('magic-log-input');
+      const raw = input.value.trim();
+      if (!raw) return;
+
+      const lower = raw.toLowerCase();
+      const baby = getActiveBaby();
+      const authorName = getAuthorName();
+
+      let targetDate = new Date();
+      const timeMatch = lower.match(/(\d{1,2})[:h](\d{2})?/);
+      if (timeMatch) {
+        const hh = parseInt(timeMatch[1], 10);
+        const mm = timeMatch[2] ? parseInt(timeMatch[2], 10) : 0;
+        if (hh >= 0 && hh <= 23 && mm >= 0 && mm <= 59) {
+          targetDate.setHours(hh, mm, 0, 0);
+        }
+      }
+
+      const mlMatch = lower.match(/(\d+)\s*ml/);
+      const mlVal = mlMatch ? parseInt(mlMatch[1], 10) : 120;
+
+      let createdCount = 0;
+
+      if (lower.includes('mamadeira') || lower.includes('mamou') || lower.includes('leite')) {
+        state.records.push({
+          id: 'rec-' + Date.now() + '-1',
+          babyId: baby.id,
+          activityId: 'bottle',
+          value: mlVal,
+          unit: 'ml',
+          startTime: targetDate.toISOString(),
+          group: 'Alimentação',
+          notes: raw,
+          authorName
+        });
+        createdCount++;
+      }
+
+      if (lower.includes('fralda') || lower.includes('xixi') || lower.includes('cocô') || lower.includes('coco')) {
+        const subType = (lower.includes('cocô') || lower.includes('coco')) && lower.includes('xixi')
+          ? 'both'
+          : (lower.includes('cocô') || lower.includes('coco')) ? 'poop' : 'wet';
+        state.records.push({
+          id: 'rec-' + Date.now() + '-2',
+          babyId: baby.id,
+          activityId: 'diaper',
+          subType,
+          startTime: targetDate.toISOString(),
+          group: 'Higiene',
+          notes: raw,
+          authorName
+        });
+        createdCount++;
+      }
+
+      if (lower.includes('dormiu') || lower.includes('soneca') || lower.includes('sono')) {
+        state.records.push({
+          id: 'rec-' + Date.now() + '-3',
+          babyId: baby.id,
+          activityId: 'sleep',
+          subType: 'nap',
+          startTime: targetDate.toISOString(),
+          endTime: new Date(targetDate.getTime() + 45 * 60000).toISOString(),
+          durationMinutes: 45,
+          group: 'Sono',
+          notes: raw,
+          authorName
+        });
+        createdCount++;
+      }
+
+      if (lower.includes('banho')) {
+        state.records.push({
+          id: 'rec-' + Date.now() + '-4',
+          babyId: baby.id,
+          activityId: 'bath',
+          startTime: targetDate.toISOString(),
+          group: 'Higiene',
+          notes: raw,
+          authorName
+        });
+        createdCount++;
+      }
+
+      if (createdCount === 0) {
+        state.records.push({
+          id: 'rec-' + Date.now() + '-5',
+          babyId: baby.id,
+          activityId: 'other',
+          startTime: targetDate.toISOString(),
+          group: 'Rotina',
+          notes: raw,
+          authorName
+        });
+        createdCount = 1;
+      }
+
+      input.value = '';
+      persistState(true);
+      refreshAllViews();
+      showToast(`${createdCount} registro(s) criado(s) via Registro Mágico!`);
+    };
+
+    let currentModalPhotoBase64 = null;
+
+    window.openActivityModal = function (actId) {
+      const act = ACTIVITIES.find(a => a.id === actId);
+      if (!act) return;
+
+      currentModalPhotoBase64 = null;
+      const baby = getActiveBaby();
+      const lastRec = state.records
+        .filter(r => r.babyId === baby.id && r.activityId === act.id)
+        .sort((a, b) => new Date(b.startTime) - new Date(a.startTime))[0];
+
+      document.getElementById('modal-act-icon-box').className = `w-11 h-11 rounded-2xl ${act.bg} flex items-center justify-center text-white shadow-sm`;
+      document.getElementById('modal-act-icon').setAttribute('data-lucide', act.icon);
+      document.getElementById('modal-act-title').textContent = act.label;
+      document.getElementById('modal-act-last').textContent = lastRec
+        ? `Última: ${formatHM(lastRec.startTime)} (${timeAgoShort(lastRec.startTime)})`
+        : 'Última: Nunca';
+
+      const now = new Date();
+      const dateVal = state.selectedDate || toDateStr(now);
+      const timeVal = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+      let specificFieldsHtml = '';
+
+      if (act.mode === 'timer_side' || act.mode === 'pumping') {
+        specificFieldsHtml += `
+          <div class="grid grid-cols-2 gap-2">
+            <label class="cursor-pointer">
+              <input type="radio" name="act-side" value="left" checked class="peer hidden">
+              <div class="p-3 rounded-2xl border border-slate-200 dark:border-night-700 peer-checked:border-brand-500 peer-checked:bg-brand-50 dark:peer-checked:bg-brand-950/40 text-center font-bold text-xs">
+                👈 Esquerdo
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="act-side" value="right" class="peer hidden">
+              <div class="p-3 rounded-2xl border border-slate-200 dark:border-night-700 peer-checked:border-brand-500 peer-checked:bg-brand-50 dark:peer-checked:bg-brand-950/40 text-center font-bold text-xs">
+                👉 Direito
+              </div>
+            </label>
+          </div>
+          <button type="button" onclick="startActivityTimer('${act.id}')" class="w-full py-3 rounded-2xl ${act.bg} text-white font-bold text-xs shadow-md flex items-center justify-center gap-2">
+            <i data-lucide="play" class="w-4 h-4"></i> Iniciar Cronômetro
+          </button>
+        `;
+      }
+
+      if (act.mode === 'sleep' || act.mode === 'timer_only' || act.mode === 'timer_reaction') {
+        if (act.id === 'sleep') {
+          specificFieldsHtml += `
+            <div class="grid grid-cols-2 gap-2">
+              <label class="cursor-pointer">
+                <input type="radio" name="sleep-subtype" value="nap" checked class="peer hidden">
+                <div class="p-2.5 rounded-2xl border border-slate-200 dark:border-night-700 peer-checked:border-lime-600 peer-checked:bg-lime-50 dark:peer-checked:bg-lime-950/40 text-center font-bold text-xs">☀️ Soneca</div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="sleep-subtype" value="night" class="peer hidden">
+                <div class="p-2.5 rounded-2xl border border-slate-200 dark:border-night-700 peer-checked:border-indigo-600 peer-checked:bg-indigo-50 dark:peer-checked:bg-indigo-950/40 text-center font-bold text-xs">🌙 Sono Noturno</div>
+              </label>
+            </div>
+          `;
+        }
+        specificFieldsHtml += `
+          <button type="button" onclick="startActivityTimer('${act.id}')" class="w-full py-3 rounded-2xl ${act.bg} text-white font-bold text-xs shadow-md flex items-center justify-center gap-2">
+            <i data-lucide="play" class="w-4 h-4"></i> Começar Cronômetro Agora
+          </button>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-400 mb-1">Ou duração já concluída (minutos)</label>
+            <input type="number" id="act-manual-duration" value="30" min="1" max="900" class="w-full rounded-2xl bg-slate-50 dark:bg-night-800 border border-slate-200 dark:border-night-700 px-3.5 py-2 text-sm font-bold" />
+          </div>
+        `;
+      }
+
+      if (act.mode === 'volume' || act.mode === 'pumping' || act.mode === 'food' || act.mode === 'other') {
+        const def = act.defaultVal || 0;
+        const step = act.step || 10;
+        const unit = act.unit || 'ml';
+        specificFieldsHtml += `
+          <div class="flex items-center justify-center gap-4 py-1">
+            <button type="button" onclick="adjustModalStepper(-${step})" class="w-11 h-11 rounded-full bg-sky-500 text-white font-extrabold text-xl flex items-center justify-center shadow">-</button>
+            <div class="text-center">
+              <input type="number" id="act-numeric-val" value="${def}" step="1" min="0" class="w-24 text-center font-display font-extrabold text-2xl bg-slate-50 dark:bg-night-800 rounded-2xl py-1.5 border border-slate-200 dark:border-night-700" />
+              <span class="text-xs font-bold text-slate-400 ml-1">${unit}</span>
+            </div>
+            <button type="button" onclick="adjustModalStepper(${step})" class="w-11 h-11 rounded-full bg-sky-500 text-white font-extrabold text-xl flex items-center justify-center shadow">+</button>
+          </div>
+        `;
+      }
+
+      if (act.id === 'pumping') {
+        specificFieldsHtml += `
+          <label class="flex items-center gap-2 text-xs font-semibold text-purple-700 dark:text-purple-300 bg-purple-50 dark:bg-purple-950/40 p-2.5 rounded-xl">
+            <input type="checkbox" id="pumping-add-stash" checked class="rounded text-purple-600" />
+            Adicionar volume automaticamente ao Estoque de Leite (Geladeira)
+          </label>
+        `;
+      }
+
+      if (act.id === 'bottle') {
+        specificFieldsHtml += `
+          <label class="flex items-center gap-2 text-xs font-semibold text-sky-700 dark:text-sky-300 bg-sky-50 dark:bg-sky-950/40 p-2.5 rounded-xl">
+            <input type="checkbox" id="bottle-use-stash" class="rounded text-sky-600" />
+            Descontar do Estoque de Leite Materno
+          </label>
+        `;
+      }
+
+      if (act.id === 'food') {
+        specificFieldsHtml += `
+          <div class="flex items-center justify-between gap-2">
+            <input type="text" id="food-item-name" placeholder="Alimento (ex: Banana, Ovo, Papinha)" class="flex-1 rounded-2xl bg-slate-50 dark:bg-night-800 border border-slate-200 dark:border-night-700 px-3 py-2 text-xs" />
+            <label class="flex items-center gap-1.5 text-xs font-bold text-amber-700 dark:text-amber-300 px-2.5 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/40 shrink-0">
+              <input type="checkbox" id="food-allergen" /> Alergênico
+            </label>
+          </div>
+        `;
+      }
+
+      if (act.mode === 'diaper' || act.mode === 'potty') {
+        specificFieldsHtml += `
+          <div class="grid grid-cols-3 gap-2">
+            <label class="cursor-pointer">
+              <input type="radio" name="diaper-choice" value="wet" checked class="peer hidden">
+              <div class="p-3 rounded-2xl border border-slate-200 dark:border-night-700 peer-checked:border-emerald-500 peer-checked:bg-emerald-50 dark:peer-checked:bg-emerald-950/40 text-center font-bold text-xs">💧 Molhada / Xixi</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="diaper-choice" value="poop" class="peer hidden">
+              <div class="p-3 rounded-2xl border border-slate-200 dark:border-night-700 peer-checked:border-amber-600 peer-checked:bg-amber-50 dark:peer-checked:bg-amber-950/40 text-center font-bold text-xs">💩 Fezes</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="diaper-choice" value="both" class="peer hidden">
+              <div class="p-3 rounded-2xl border border-slate-200 dark:border-night-700 peer-checked:border-brand-500 peer-checked:bg-brand-50 dark:peer-checked:bg-brand-950/40 text-center font-bold text-xs">✨ Ambos</div>
+            </label>
+          </div>
+        `;
+      }
+
+      if (act.mode === 'temp') {
+        specificFieldsHtml += `
+          <div class="flex items-center justify-center gap-4 py-1">
+            <button type="button" onclick="adjustModalStepper(-0.1, true)" class="w-11 h-11 rounded-full bg-rose-500 text-white font-extrabold text-xl flex items-center justify-center shadow">-</button>
+            <div class="text-center">
+              <input type="number" id="act-numeric-val" value="36.6" step="0.1" min="34" max="42" class="w-24 text-center font-display font-extrabold text-2xl bg-slate-50 dark:bg-night-800 rounded-2xl py-1.5 border border-slate-200 dark:border-night-700" />
+              <span class="text-xs font-bold text-slate-400 ml-1">°C</span>
+            </div>
+            <button type="button" onclick="adjustModalStepper(0.1, true)" class="w-11 h-11 rounded-full bg-rose-500 text-white font-extrabold text-xl flex items-center justify-center shadow">+</button>
+          </div>
+        `;
+      }
+
+      if (act.mode === 'meds' || act.mode === 'vaccine' || act.mode === 'symptom') {
+        const placeholder = act.mode === 'meds' ? 'Nome do medicamento (ex: Vitamina D, Paracetamol)'
+          : act.mode === 'vaccine' ? 'Nome da vacina (ex: Pentavalente, Rotavírus)'
+          : 'Sintoma (ex: Coriza, Cólica, Tosse)';
+        specificFieldsHtml += `
+          <input type="text" id="act-extra-title" placeholder="${placeholder}" required class="w-full rounded-2xl bg-slate-50 dark:bg-night-800 border border-slate-200 dark:border-night-700 px-3.5 py-2.5 text-xs sm:text-sm" />
+          ${act.mode === 'meds' ? `
+            <div class="flex gap-2">
+              <input type="number" id="act-numeric-val" value="2" step="0.5" class="flex-1 rounded-2xl bg-slate-50 dark:bg-night-800 border border-slate-200 dark:border-night-700 px-3 py-2 text-sm font-bold" />
+              <select id="act-med-unit" class="rounded-2xl bg-slate-50 dark:bg-night-800 border border-slate-200 dark:border-night-700 px-3 py-2 text-xs font-bold">
+                <option value="gotas">gotas</option>
+                <option value="ml">ml</option>
+                <option value="g">g</option>
+              </select>
+            </div>
+          ` : ''}
+        `;
+      }
+
+      if (['food', 'doctor', 'timer_reaction', 'other'].includes(act.mode)) {
+        specificFieldsHtml += `
+          <div>
+            <label class="block text-[11px] font-bold text-slate-400 mb-1">Reação do Bebê</label>
+            <div class="grid grid-cols-3 gap-2">
+              <label class="cursor-pointer">
+                <input type="radio" name="act-reaction" value="liked" checked class="peer hidden">
+                <div class="p-2 rounded-2xl border border-slate-200 dark:border-night-700 peer-checked:border-emerald-500 peer-checked:bg-emerald-50 dark:peer-checked:bg-emerald-950/40 text-center text-xs font-bold">😊 Curtiu</div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="act-reaction" value="neutral" class="peer hidden">
+                <div class="p-2 rounded-2xl border border-slate-200 dark:border-night-700 peer-checked:border-amber-500 peer-checked:bg-amber-50 dark:peer-checked:bg-amber-950/40 text-center text-xs font-bold">😐 Neutro</div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="act-reaction" value="disliked" class="peer hidden">
+                <div class="p-2 rounded-2xl border border-slate-200 dark:border-night-700 peer-checked:border-rose-500 peer-checked:bg-rose-50 dark:peer-checked:bg-rose-950/40 text-center text-xs font-bold">☹️ Não curtiu</div>
+              </label>
+            </div>
+          </div>
+        `;
+      }
+
+      document.getElementById('modal-act-body').innerHTML = `
+        <form onsubmit="submitActivityForm(event, '${act.id}')" class="space-y-3.5">
+          ${specificFieldsHtml}
+
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Data</label>
+              <input type="date" id="act-date" value="${dateVal}" required class="w-full rounded-2xl bg-slate-50 dark:bg-night-800 border border-slate-200 dark:border-night-700 px-3 py-2 text-xs" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Horário</label>
+              <input type="time" id="act-time" value="${timeVal}" required class="w-full rounded-2xl bg-slate-50 dark:bg-night-800 border border-slate-200 dark:border-night-700 px-3 py-2 text-xs" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Grupo / Categoria</label>
+            <select id="act-group" class="w-full rounded-2xl bg-slate-50 dark:bg-night-800 border border-slate-200 dark:border-night-700 px-3 py-2 text-xs font-semibold">
+              <option value="Rotina" ${act.groupDefault === 'Rotina' ? 'selected' : ''}>Rotina Diária</option>
+              <option value="Sono" ${act.groupDefault === 'Sono' ? 'selected' : ''}>Sono &amp; Descanso</option>
+              <option value="Alimentação" ${act.groupDefault === 'Alimentação' ? 'selected' : ''}>Alimentação</option>
+              <option value="Higiene" ${act.groupDefault === 'Higiene' ? 'selected' : ''}>Higiene</option>
+              <option value="Saúde" ${act.groupDefault === 'Saúde' ? 'selected' : ''}>Saúde &amp; Pediatra</option>
+              <option value="Desenvolvimento" ${act.groupDefault === 'Desenvolvimento' ? 'selected' : ''}>Desenvolvimento</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Notas</label>
+            <textarea id="act-notes" rows="2" placeholder="Adicione observações..." class="w-full rounded-2xl bg-slate-50 dark:bg-night-800 border border-slate-200 dark:border-night-700 px-3.5 py-2 text-xs"></textarea>
+          </div>
+
+          <div class="flex items-center justify-between gap-2">
+            <label class="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-100 dark:bg-night-800 text-xs font-bold text-slate-600 dark:text-slate-300 cursor-pointer hover:bg-slate-200 transition">
+              <i data-lucide="image-plus" class="w-4 h-4 text-brand-600"></i> Anexar Foto
+              <input type="file" accept="image/*" onchange="handleModalPhotoUpload(event)" class="hidden" />
+            </label>
+            <img id="modal-photo-preview" alt="Prévia da foto" class="hidden w-12 h-12 rounded-xl object-cover border border-slate-200" />
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-900 dark:bg-brand-600 dark:hover:bg-brand-700 text-white font-bold text-sm shadow-lg transition">
+            Salvar Registro
+          </button>
+        </form>
+      `;
+
+      document.getElementById('record-modal').classList.remove('hidden');
+      lucide.createIcons();
+    };
+
+    window.adjustModalStepper = function (delta, isFloat = false) {
+      const inp = document.getElementById('act-numeric-val');
+      if (!inp) return;
+      const cur = parseFloat(inp.value) || 0;
+      const next = Math.max(0, cur + delta);
+      inp.value = isFloat ? next.toFixed(1) : Math.round(next);
+    };
+
+    window.handleModalPhotoUpload = function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const scale = Math.min(1, 280 / Math.max(img.width, img.height));
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          currentModalPhotoBase64 = canvas.toDataURL('image/jpeg', 0.7);
+          const prev = document.getElementById('modal-photo-preview');
+          prev.src = currentModalPhotoBase64;
+          prev.classList.remove('hidden');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.submitActivityForm = function (e, actId) {
+      e.preventDefault();
+      const act = ACTIVITIES.find(a => a.id === actId);
+      const baby = getActiveBaby();
+      const dateStr = document.getElementById('act-date').value;
+      const timeStr = document.getElementById('act-time').value;
+      const startIso = new Date(`${dateStr}T${timeStr}:00`).toISOString();
+
+      const rec = {
+        id: 'rec-' + Date.now(),
+        babyId: baby.id,
+        activityId: act.id,
+        startTime: startIso,
+        group: document.getElementById('act-group').value,
+        notes: document.getElementById('act-notes').value.trim(),
+        photo: currentModalPhotoBase64,
+        authorName: getAuthorName()
+      };
+
+      const sideEl = document.querySelector('input[name="act-side"]:checked');
+      if (sideEl) rec.subType = sideEl.value;
+
+      const sleepSub = document.querySelector('input[name="sleep-subtype"]:checked');
+      if (sleepSub) rec.subType = sleepSub.value;
+
+      const diaperChoice = document.querySelector('input[name="diaper-choice"]:checked');
+      if (diaperChoice) rec.subType = diaperChoice.value;
+
+      const reactionEl = document.querySelector('input[name="act-reaction"]:checked');
+      if (reactionEl) rec.reaction = reactionEl.value;
+
+      const manualDurEl = document.getElementById('act-manual-duration');
+      if (manualDurEl) {
+        const mins = parseInt(manualDurEl.value, 10) || 15;
+        rec.durationMinutes = mins;
+        rec.endTime = new Date(new Date(startIso).getTime() + mins * 60000).toISOString();
+      }
+
+      const numValEl = document.getElementById('act-numeric-val');
+      if (numValEl) {
+        rec.value = parseFloat(numValEl.value) || 0;
+        rec.unit = document.getElementById('act-med-unit')?.value || act.unit || (act.mode === 'temp' ? '°C' : '');
+      }
+
+      const extraTitleEl = document.getElementById('act-extra-title');
+      if (extraTitleEl) rec.extraTitle = extraTitleEl.value.trim();
+
+      if (act.id === 'food') {
+        rec.extraTitle = document.getElementById('food-item-name')?.value.trim() || 'Refeição';
+        rec.isAllergen = document.getElementById('food-allergen')?.checked || false;
+      }
+
+      if (act.id === 'pumping' && document.getElementById('pumping-add-stash')?.checked && rec.value > 0) {
+        state.milkStash.fridgeMl += rec.value;
+        state.milkStash.logs.unshift({
+          id: 'st-' + Date.now(), date: startIso, location: 'fridge', ml: rec.value, action: 'add', note: 'Ordenha registrada'
+        });
+      }
+
+      if (act.id === 'bottle' && document.getElementById('bottle-use-stash')?.checked && rec.value > 0) {
+        if (state.milkStash.fridgeMl >= rec.value) {
+          state.milkStash.fridgeMl -= rec.value;
+        } else {
+          const rem = rec.value - state.milkStash.fridgeMl;
+          state.milkStash.fridgeMl = 0;
+          state.milkStash.freezerMl = Math.max(0, state.milkStash.freezerMl - rem);
+        }
+        state.milkStash.logs.unshift({
+          id: 'st-' + Date.now(), date: startIso, location: 'fridge', ml: rec.value, action: 'use', note: 'Usado na mamadeira'
+        });
+      }
+
+      state.records.push(rec);
+      persistState(true);
+      closeModal('record-modal');
+      refreshAllViews();
+
+      if (act.id === 'temp' && rec.value >= 37.8) {
+        showToast(`Atenção: Temperatura elevada (${rec.value}°C) registrada!`, 'error');
+      } else {
+        showToast(`${act.label} salvo com sucesso!`);
+      }
+    };
+
+    let activeTimerTicker = null;
+
+    window.startActivityTimer = function (actId) {
+      if (state.activeTimer) {
+        showToast('Salve ou descarte o cronômetro atual antes de iniciar outro.', 'error');
+        return;
+      }
+      const act = ACTIVITIES.find(a => a.id === actId);
+      const side = document.querySelector('input[name="act-side"]:checked')?.value;
+      const sleepSub = document.querySelector('input[name="sleep-subtype"]:checked')?.value;
+
+      state.activeTimer = {
+        babyId: getActiveBaby().id,
+        activityId: act.id,
+        subType: side || sleepSub || null,
+        startTime: new Date().toISOString(),
+        lastResumedAt: Date.now(),
+        accumulatedMs: 0,
+        isPaused: false
+      };
+
+      persistState(false);
+      closeModal('record-modal');
+      renderActiveTimerBanner();
+      updateSweetSpotCard();
+      showToast(`Cronômetro de ${act.label} iniciado!`);
+    };
+
+    function renderActiveTimerBanner() {
+      const banner = document.getElementById('active-timer-banner');
+      if (activeTimerTicker) clearInterval(activeTimerTicker);
+
+      if (!state.activeTimer) {
+        banner.classList.add('hidden');
+        return;
+      }
+
+      const t = state.activeTimer;
+      const act = ACTIVITIES.find(a => a.id === t.activityId) || ACTIVITIES[0];
+      banner.classList.remove('hidden');
+
+      const sideText = t.subType === 'left' ? ' (Esq.)' : t.subType === 'right' ? ' (Dir.)' : t.subType === 'night' ? ' (Noturno)' : '';
+      document.getElementById('active-timer-label').textContent = `${act.label}${sideText} em andamento`;
+      document.getElementById('active-timer-icon').setAttribute('data-lucide', act.icon);
+      document.getElementById('pause-timer-icon').setAttribute('data-lucide', t.isPaused ? 'play' : 'pause');
+      lucide.createIcons();
+
+      const tick = () => {
+        if (!state.activeTimer) return;
+        let ms = state.activeTimer.accumulatedMs;
+        if (!state.activeTimer.isPaused) ms += (Date.now() - state.activeTimer.lastResumedAt);
+        const s = Math.floor(ms / 1000);
+        const hh = String(Math.floor(s / 3600)).padStart(2, '0');
+        const mm = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+        const ss = String(s % 60).padStart(2, '0');
+        document.getElementById('active-timer-clock').textContent = `${hh}:${mm}:${ss}`;
+      };
+      tick();
+      activeTimerTicker = setInterval(tick, 1000);
+    }
+
+    window.togglePauseActiveTimer = function () {
+      const t = state.activeTimer;
+      if (!t) return;
+      if (t.isPaused) {
+        t.lastResumedAt = Date.now();
+        t.isPaused = false;
+      } else {
+        t.accumulatedMs += (Date.now() - t.lastResumedAt);
+        t.isPaused = true;
+      }
+      persistState(false);
+      renderActiveTimerBanner();
+    };
+
+    window.cancelActiveTimer = function () {
+      state.activeTimer = null;
+      persistState(false);
+      renderActiveTimerBanner();
+      updateSweetSpotCard();
+      showToast('Cronômetro descartado.');
+    };
+
+    window.finishActiveTimer = function () {
+      const t = state.activeTimer;
+      if (!t) return;
+      let ms = t.accumulatedMs;
+      if (!t.isPaused) ms += (Date.now() - t.lastResumedAt);
+      const mins = Math.max(1, Math.round(ms / 60000));
+      const act = ACTIVITIES.find(a => a.id === t.activityId) || ACTIVITIES[0];
+
+      state.records.push({
+        id: 'rec-' + Date.now(),
+        babyId: t.babyId,
+        activityId: t.activityId,
+        subType: t.subType,
+        startTime: t.startTime,
+        endTime: new Date().toISOString(),
+        durationMinutes: mins,
+        group: act.groupDefault,
+        notes: '',
+        authorName: getAuthorName()
+      });
+
+      state.activeTimer = null;
+      persistState(true);
+      renderActiveTimerBanner();
+      refreshAllViews();
+      showToast(`${act.label} (${formatDur(mins)}) salvo!`);
+    };
+
+    function formatRecordCard(rec) {
+      const act = ACTIVITIES.find(a => a.id === rec.activityId) || ACTIVITIES[0];
+      let badge = formatHM(rec.startTime);
+      if (rec.durationMinutes) badge = formatDur(rec.durationMinutes);
+      else if (rec.value !== undefined) badge = `${rec.value} ${rec.unit || ''}`;
+
+      const subMap = {
+        left: 'Seio Esquerdo', right: 'Seio Direito',
+        nap: 'Soneca', night: 'Sono Noturno',
+        wet: 'Molhada / Xixi', poop: 'Fezes', both: 'Xixi + Cocô'
+      };
+      const reactionEmoji = { liked: '😊', neutral: '😐', disliked: '☹️' };
+
+      const subtitleParts = [
+        rec.endTime ? `${formatHM(rec.startTime)}–${formatHM(rec.endTime)}` : formatHM(rec.startTime),
+        rec.subType ? subMap[rec.subType] : null,
+        rec.extraTitle ? rec.extraTitle : null,
+        rec.isAllergen ? '⚠️ Alergênico' : null,
+        rec.reaction ? reactionEmoji[rec.reaction] : null,
+        rec.notes ? rec.notes : null
+      ].filter(Boolean);
+
+      return `
+        <div class="bg-white dark:bg-night-900 p-3 rounded-2xl border border-slate-200/70 dark:border-night-800 shadow-sm flex items-center justify-between gap-2.5">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-full ${act.bg} text-white flex items-center justify-center shrink-0">
+              <i data-lucide="${act.icon}" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="font-bold text-xs sm:text-sm truncate">${act.label}</span>
+                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-night-800 text-slate-600 dark:text-slate-300">
+                  ${badge}
+                </span>
+                ${rec.authorName ? `<span class="text-[10px] text-slate-400">por ${rec.authorName}</span>` : ''}
+              </div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                ${subtitleParts.join(' • ')}
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            ${rec.photo ? `<img src="${rec.photo}" alt="Foto do registro" class="w-9 h-9 rounded-xl object-cover border border-slate-200" />` : ''}
+            <button type="button" onclick="deleteRecord('${rec.id}')" class="p-1.5 rounded-xl text-slate-400 hover:text-rose-500 transition">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    window.deleteRecord = function (id) {
+      state.records = state.records.filter(r => r.id !== id);
+      persistState(true);
+      refreshAllViews();
+      showToast('Registro excluído.');
+    };
+
+    window.renderHomeRecords = function () {
+      const baby = getActiveBaby();
+      const selDate = state.selectedDate || toDateStr(new Date());
+      const filterCat = document.getElementById('home-category-filter').value;
+
+      const dayRecs = state.records
+        .filter(r => {
+          if (r.babyId !== baby.id) return false;
+          const d = toDateStr(new Date(r.endTime || r.startTime));
+          return d === selDate;
+        })
+        .sort((a, b) => new Date(b.startTime) - new Date(a.startTime));
+
+      const sleepMins = dayRecs.filter(r => r.activityId === 'sleep').reduce((s, r) => s + (r.durationMinutes || 0), 0);
+      const feedsCount = dayRecs.filter(r => ['breastfeeding', 'bottle'].includes(r.activityId)).length;
+      const volMl = dayRecs.filter(r => ['bottle', 'drink'].includes(r.activityId)).reduce((s, r) => s + (r.value || 0), 0);
+      const diapersCount = dayRecs.filter(r => r.activityId === 'diaper').length;
+
+      document.getElementById('summary-sleep').textContent = formatDur(sleepMins);
+      document.getElementById('summary-feeds').textContent = `${feedsCount}x`;
+      document.getElementById('summary-volume').textContent = `${volMl} ml`;
+      document.getElementById('summary-diapers').textContent = `${diapersCount}`;
+
+      const filtered = filterCat === 'all' ? dayRecs : dayRecs.filter(r => r.activityId === filterCat);
+      const container = document.getElementById('home-records-list');
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white dark:bg-night-900 rounded-3xl p-8 text-center border border-dashed border-slate-200 dark:border-night-800">
+            <p class="text-xs font-bold text-slate-500">Nenhum dado encontrado para este dia</p>
+            <p class="text-[11px] text-slate-400 mt-1">Toque nos ícones coloridos acima para registrar.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(formatRecordCard).join('');
+      lucide.createIcons();
+    };
+
+    window.renderFullTimeline = function () {
+      const baby = getActiveBaby();
+      const query = (document.getElementById('timeline-search-input')?.value || '').toLowerCase();
+      const cat = document.getElementById('timeline-filter-cat')?.value || 'all';
+
+      const filtered = state.records
+        .filter(r => {
+          if (r.babyId !== baby.id) return false;
+          if (cat !== 'all' && r.activityId !== cat) return false;
+          if (query) {
+            const hay = `${r.notes || ''} ${r.extraTitle || ''} ${r.group || ''} ${r.authorName || ''}`.toLowerCase();
+            if (!hay.includes(query)) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => new Date(b.startTime) - new Date(a.startTime));
+
+      const container = document.getElementById('full-timeline-container');
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="p-8 text-center text-xs text-slate-400 bg-white dark:bg-night-900 rounded-3xl">Nenhum registro encontrado com esses filtros.</div>`;
+        return;
+      }
+
+      const groups = {};
+      filtered.forEach(r => {
+        const dStr = toDateStr(new Date(r.startTime));
+        if (!groups[dStr]) groups[dStr] = [];
+        groups[dStr].push(r);
+      });
+
+      container.innerHTML = Object.keys(groups).map(dStr => {
+        const label = new Date(dStr + 'T12:00:00').toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long' });
+        return `
+          <div class="space-y-2">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 px-1">${label}</h4>
+            <div class="space-y-2">${groups[dStr].map(formatRecordCard).join('')}</div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    };
+
+    window.copyPediatricianReport = function () {
+      const baby = getActiveBaby();
+      const age = getBabyAgeInfo(baby.dob);
+      const todayStr = toDateStr(new Date());
+      const todayRecs = state.records.filter(r => r.babyId === baby.id && toDateStr(new Date(r.startTime)) === todayStr);
+      const sleepMins = todayRecs.filter(r => r.activityId === 'sleep').reduce((s, r) => s + (r.durationMinutes || 0), 0);
+      const feeds = todayRecs.filter(r => ['breastfeeding', 'bottle'].includes(r.activityId)).length;
+      const diapers = todayRecs.filter(r => r.activityId === 'diaper').length;
+      const lastGrowth = state.growthRecords.filter(g => g.babyId === baby.id).slice(-1)[0];
+
+      const report = `📋 *Relatório de Acompanhamento — ${baby.name}*
+👶 Idade: ${age.label}
+${lastGrowth ? `📏 Últimas medidas: ${lastGrowth.weight}kg • ${lastGrowth.height || '--'}cm` : ''}
+
+📅 *Resumo de Hoje (${new Date().toLocaleDateString('pt-BR')}):*
+• Sono total: ${formatDur(sleepMins)}
+• Alimentações: ${feeds}x
+• Trocas de fralda: ${diapers}
+• Estoque de leite materno: ${state.milkStash.fridgeMl + state.milkStash.freezerMl} ml`;
+
+      const ta = document.createElement('textarea');
+      ta.value = report;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Relatório copiado! Pronto para enviar ao pediatra.');
+    };
+
+    let currentStatsMetric = 'count';
+    let statsChartInstance = null;
+
+    window.setStatsMetric = function (metric) {
+      currentStatsMetric = metric;
+      ['count', 'amount', 'hourly'].forEach(m => {
+        const btn = document.getElementById(`stats-tab-${m}`);
+        btn.className = m === metric
+          ? 'py-2 rounded-xl text-xs font-bold bg-white dark:bg-night-900 shadow-sm text-brand-600 dark:text-brand-400'
+          : 'py-2 rounded-xl text-xs font-bold text-slate-500';
+      });
+      renderStatistics();
+    };
+
+    window.renderStatistics = function () {
+      const baby = getActiveBaby();
+      const selectEl = document.getElementById('stats-category-select');
+      if (selectEl.options.length === 0) {
+        selectEl.innerHTML = ACTIVITIES.map(a => {
+          const count = state.records.filter(r => r.babyId === baby.id && r.activityId === a.id).length;
+          return `<option value="${a.id}">${a.label} (${count})</option>`;
+        }).join('');
+        selectEl.value = 'sleep';
+      }
+
+      const actId = selectEl.value;
+      const act = ACTIVITIES.find(a => a.id === actId) || ACTIVITIES[0];
+      const daysRange = parseInt(document.getElementById('stats-range-select').value, 10) || 7;
+
+      const cutoff = new Date();
+      cutoff.setDate(cutoff.getDate() - (daysRange - 1));
+      cutoff.setHours(0, 0, 0, 0);
+
+      const recs = state.records
+        .filter(r => r.babyId === baby.id && r.activityId === actId && new Date(r.startTime) >= cutoff)
+        .sort((a, b) => new Date(a.startTime) - new Date(b.startTime));
+
+      let avgIntervalText = '--';
+      if (recs.length >= 2) {
+        let totalDiffMins = 0;
+        for (let i = 1; i < recs.length; i++) {
+          totalDiffMins += (new Date(recs[i].startTime) - new Date(recs[i - 1].startTime)) / 60000;
+        }
+        avgIntervalText = formatDur(totalDiffMins / (recs.length - 1));
+      }
+
+      if (currentStatsMetric === 'count') {
+        document.getElementById('stat-card-total').textContent = `${recs.length}x`;
+        document.getElementById('stat-card-avg').textContent = `${(recs.length / daysRange).toFixed(1)}x`;
+      } else if (currentStatsMetric === 'amount') {
+        const totalDur = recs.reduce((s, r) => s + (r.durationMinutes || 0), 0);
+        const totalVol = recs.reduce((s, r) => s + (r.value || 0), 0);
+        if (totalDur > 0) {
+          document.getElementById('stat-card-total').textContent = formatDur(totalDur);
+          document.getElementById('stat-card-avg').textContent = formatDur(totalDur / daysRange);
+        } else {
+          document.getElementById('stat-card-total').textContent = `${totalVol} ${act.unit || ''}`;
+          document.getElementById('stat-card-avg').textContent = `${Math.round(totalVol / daysRange)} ${act.unit || ''}`;
+        }
+      } else {
+        document.getElementById('stat-card-total').textContent = `${recs.length} reg.`;
+        document.getElementById('stat-card-avg').textContent = `Pico 24h`;
+      }
+      document.getElementById('stat-card-interval').textContent = avgIntervalText;
+
+      const labels = [];
+      const values = [];
+
+      if (currentStatsMetric === 'hourly') {
+        document.getElementById('stats-chart-title').textContent = `Distribuição por Hora do Dia — ${act.label}`;
+        for (let h = 0; h < 24; h += 2) {
+          labels.push(`${String(h).padStart(2, '0')}h`);
+          const c = recs.filter(r => {
+            const hr = new Date(r.startTime).getHours();
+            return hr === h || hr === h + 1;
+          }).length;
+          values.push(c);
+        }
+      } else {
+        document.getElementById('stats-chart-title').textContent = `Tendência Diária — ${act.label}`;
+        for (let i = daysRange - 1; i >= 0; i--) {
+          const d = new Date();
+          d.setDate(d.getDate() - i);
+          const dStr = toDateStr(d);
+          labels.push(d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }));
+          const dayRecs = recs.filter(r => toDateStr(new Date(r.startTime)) === dStr);
+
+          if (currentStatsMetric === 'count') {
+            values.push(dayRecs.length);
+          } else {
+            const dur = dayRecs.reduce((s, r) => s + (r.durationMinutes || 0), 0);
+            const vol = dayRecs.reduce((s, r) => s + (r.value || 0), 0);
+            values.push(dur > 0 ? +(dur / 60).toFixed(1) : vol);
+          }
+        }
+      }
+
+      const avgLine = values.length ? values.reduce((a, b) => a + b, 0) / values.length : 0;
+
+      const ctx = document.getElementById('statsMainChart').getContext('2d');
+      if (statsChartInstance) statsChartInstance.destroy();
+
+      statsChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: act.label,
+              data: values,
+              backgroundColor: act.hex,
+              borderRadius: 6
+            },
+            {
+              type: 'line',
+              label: 'Linha de Tendência',
+              data: values.map(() => +avgLine.toFixed(1)),
+              borderColor: '#94a3b8',
+              borderDash: [5, 5],
+              pointRadius: 0,
+              borderWidth: 2
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+            y: { beginAtZero: true, ticks: { font: { size: 10 } } }
+          }
+        }
+      });
+
+      const breakdownEl = document.getElementById('stats-breakdown-card');
+      if (actId === 'sleep') {
+        const napMins = recs.filter(r => r.subType !== 'night').reduce((s, r) => s + (r.durationMinutes || 0), 0);
+        const nightMins = recs.filter(r => r.subType === 'night').reduce((s, r) => s + (r.durationMinutes || 0), 0);
+        breakdownEl.innerHTML = `
+          <h4 class="font-display font-bold text-sm">Sonecas Diurnas vs Sono Noturno (Desbloqueado)</h4>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200/60 dark:border-amber-900/40">
+              <span class="text-[11px] font-bold text-amber-700 dark:text-amber-300">☀️ Sonecas Diurnas</span>
+              <p class="font-display font-extrabold text-lg mt-0.5">${formatDur(napMins)}</p>
+              <span class="text-[10px] text-slate-400">Média ${formatDur(napMins / daysRange)} / dia</span>
+            </div>
+            <div class="p-3 rounded-2xl bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200/60 dark:border-indigo-900/40">
+              <span class="text-[11px] font-bold text-indigo-700 dark:text-indigo-300">🌙 Sono Noturno</span>
+              <p class="font-display font-extrabold text-lg mt-0.5">${formatDur(nightMins)}</p>
+              <span class="text-[10px] text-slate-400">Média ${formatDur(nightMins / daysRange)} / dia</span>
+            </div>
+          </div>
+        `;
+      } else if (actId === 'breastfeeding') {
+        const leftCount = recs.filter(r => r.subType === 'left').length;
+        const rightCount = recs.filter(r => r.subType === 'right').length;
+        breakdownEl.innerHTML = `
+          <h4 class="font-display font-bold text-sm">Equilíbrio entre Seios (Desbloqueado)</h4>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-3 rounded-2xl bg-pink-50 dark:bg-pink-950/30">
+              <span class="text-xs font-bold text-pink-600">👈 Seio Esquerdo</span>
+              <p class="font-display font-extrabold text-lg">${leftCount}x</p>
+            </div>
+            <div class="p-3 rounded-2xl bg-purple-50 dark:bg-purple-950/30">
+              <span class="text-xs font-bold text-purple-600">👉 Seio Direito</span>
+              <p class="font-display font-extrabold text-lg">${rightCount}x</p>
+            </div>
+          </div>
+        `;
+      } else {
+        breakdownEl.innerHTML = `
+          <h4 class="font-display font-bold text-sm">Resumo Detalhado — ${act.label}</h4>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Foram registrados <strong>${recs.length}</strong> eventos nos últimos ${daysRange} dias, com intervalo médio de <strong>${avgIntervalText}</strong> entre cada ocorrência.
+          </p>
+        `;
+      }
+    };
+
+    let growthChartInstance = null;
+
+    window.switchDevSubtab = function (sub) {
+      ['saltos', 'crescimento', 'estoque'].forEach(s => {
+        document.getElementById(`dev-panel-${s}`).classList.toggle('hidden', s !== sub);
+        document.getElementById(`dev-sub-${s}`).className = s === sub
+          ? 'py-2 rounded-xl text-xs font-bold bg-white dark:bg-night-800 shadow-sm text-brand-600 dark:text-brand-400'
+          : 'py-2 rounded-xl text-xs font-bold text-slate-500';
+      });
+      if (sub === 'saltos') renderSaltosPanel();
+      if (sub === 'crescimento') renderGrowthPanel();
+      if (sub === 'estoque') renderMilkStashPanel();
+    };
+
+    function renderSaltosPanel() {
+      const baby = getActiveBaby();
+      const age = getBabyAgeInfo(baby.dob);
+      const g = age.guide;
+
+      document.getElementById('current-stage-card').innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="px-3 py-1 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-300 text-xs font-extrabold">Fase Atual: ${baby.name}</span>
+          <span class="text-xs font-bold text-slate-500">${age.label}</span>
+        </div>
+        <h3 class="font-display font-extrabold text-lg">${g.label}</h3>
+        <div class="grid grid-cols-3 gap-2">
+          <div class="bg-white/80 dark:bg-night-900/80 p-2.5 rounded-2xl text-center">
+            <span class="text-[10px] text-slate-400 uppercase font-bold block">Vigília</span>
+            <span class="font-bold text-xs text-brand-600 dark:text-brand-400">${g.wakeText}</span>
+          </div>
+          <div class="bg-white/80 dark:bg-night-900/80 p-2.5 rounded-2xl text-center">
+            <span class="text-[10px] text-slate-400 uppercase font-bold block">Sonecas</span>
+            <span class="font-bold text-xs text-indigo-600 dark:text-indigo-400">${g.naps}</span>
+          </div>
+          <div class="bg-white/80 dark:bg-night-900/80 p-2.5 rounded-2xl text-center">
+            <span class="text-[10px] text-slate-400 uppercase font-bold block">Sono Total</span>
+            <span class="font-bold text-xs text-emerald-600 dark:text-emerald-400">${g.sleepTotal}</span>
+          </div>
+        </div>
+        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"><strong>Marcos &amp; Saltos:</strong> ${g.leap}</p>
+      `;
+
+      document.getElementById('age-guide-list').innerHTML = AGE_GUIDES.map(item => `
+        <div class="p-3 rounded-2xl border ${item.label === g.label ? 'border-brand-500 bg-brand-50/40 dark:bg-brand-950/20' : 'border-slate-100 dark:border-night-800'} flex items-center justify-between">
+          <div>
+            <span class="font-bold text-xs block">${item.label}</span>
+            <span class="text-[11px] text-slate-400">${item.naps} • Total ${item.sleepTotal}</span>
+          </div>
+          <span class="text-xs font-extrabold text-indigo-600 dark:text-indigo-400">${item.wakeText}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderGrowthPanel() {
+      const baby = getActiveBaby();
+      document.getElementById('growth-date').value = toDateStr(new Date());
+      const items = state.growthRecords
+        .filter(g => g.babyId === baby.id)
+        .sort((a, b) => new Date(a.date) - new Date(b.date));
+
+      const ctx = document.getElementById('growthChart').getContext('2d');
+      if (growthChartInstance) growthChartInstance.destroy();
+
+      growthChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: items.map(i => new Date(i.date + 'T12:00:00').toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' })),
+          datasets: [{
+            label: 'Peso (kg)',
+            data: items.map(i => i.weight),
+            borderColor: '#8b5cf6',
+            backgroundColor: 'rgba(139, 92, 246, 0.15)',
+            fill: true,
+            tension: 0.35,
+            pointRadius: 5
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } }
+        }
+      });
+
+      document.getElementById('growth-history-list').innerHTML = [...items].reverse().map(i => `
+        <div class="bg-white dark:bg-night-900 p-3 rounded-2xl border border-slate-200/70 dark:border-night-800 flex items-center justify-between text-xs">
+          <span class="font-bold">${new Date(i.date + 'T12:00:00').toLocaleDateString('pt-BR')}</span>
+          <div class="flex gap-3 font-semibold text-slate-600 dark:text-slate-300">
+            <span>⚖️ ${i.weight} kg</span>
+            ${i.height ? `<span>📏 ${i.height} cm</span>` : ''}
+            ${i.head ? `<span>🧠 ${i.head} cm</span>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.saveGrowthRecord = function (e) {
+      e.preventDefault();
+      const baby = getActiveBaby();
+      state.growthRecords.push({
+        id: 'g-' + Date.now(),
+        babyId: baby.id,
+        date: document.getElementById('growth-date').value,
+        weight: parseFloat(document.getElementById('growth-weight').value),
+        height: parseFloat(document.getElementById('growth-height').value) || null,
+        head: parseFloat(document.getElementById('growth-head').value) || null
+      });
+      persistState(true);
+      renderGrowthPanel();
+      showToast('Medidas salvas na curva de crescimento!');
+    };
+
+    function renderMilkStashPanel() {
+      document.getElementById('milk-fridge-total').textContent = `${state.milkStash.fridgeMl || 0} ml`;
+      document.getElementById('milk-freezer-total').textContent = `${state.milkStash.freezerMl || 0} ml`;
+
+      document.getElementById('milk-stash-logs').innerHTML = (state.milkStash.logs || []).slice(0, 15).map(l => `
+        <div class="bg-white dark:bg-night-900 p-3 rounded-2xl border border-slate-200/70 dark:border-night-800 flex items-center justify-between text-xs">
+          <div>
+            <span class="font-bold ${l.action === 'add' ? 'text-emerald-600' : 'text-rose-500'}">
+              ${l.action === 'add' ? '+' : '-'}${l.ml} ml (${l.location === 'fridge' ? 'Geladeira' : 'Freezer'})
+            </span>
+            <p class="text-[11px] text-slate-400">${l.note || ''}</p>
+          </div>
+          <span class="text-[11px] text-slate-400">${formatHM(l.date)}</span>
+        </div>
+      `).join('');
+    }
+
+    window.addMilkStashManual = function (e) {
+      e.preventDefault();
+      const loc = document.getElementById('stash-location').value;
+      const ml = parseInt(document.getElementById('stash-ml').value, 10) || 0;
+      const action = document.getElementById('stash-action').value;
+
+      if (loc === 'fridge') {
+        state.milkStash.fridgeMl = Math.max(0, (state.milkStash.fridgeMl || 0) + (action === 'add' ? ml : -ml));
+      } else {
+        state.milkStash.freezerMl = Math.max(0, (state.milkStash.freezerMl || 0) + (action === 'add' ? ml : -ml));
+      }
+      state.milkStash.logs.unshift({
+        id: 'st-' + Date.now(), date: new Date().toISOString(), location: loc, ml, action, note: 'Ajuste manual'
+      });
+      persistState(true);
+      renderMilkStashPanel();
+      showToast('Estoque de leite atualizado!');
+    };
+
+    function renderBabiesList() {
+      const container = document.getElementById('babies-list-container');
+      container.innerHTML = state.babies.map(b => {
+        const isCurrent = b.id === state.activeBabyId;
+        const age = getBabyAgeInfo(b.dob);
+        return `
+          <div class="p-3 rounded-2xl border ${isCurrent ? 'border-brand-500 bg-brand-50/40 dark:bg-brand-950/20' : 'border-slate-200 dark:border-night-800'} flex items-center justify-between">
+            <button type="button" onclick="selectActiveBaby('${b.id}')" class="flex items-center gap-3 text-left flex-1">
+              <div class="w-9 h-9 rounded-full bg-brand-600 text-white font-bold flex items-center justify-center">${b.name[0].toUpperCase()}</div>
+              <div>
+                <p class="font-bold text-sm">${b.name} ${isCurrent ? '<span class="text-[10px] text-brand-600 font-extrabold">(Ativo)</span>' : ''}</p>
+                <p class="text-[11px] text-slate-400">${age.label}</p>
+              </div>
+            </button>
+            <button type="button" onclick="openEditBabyModal('${b.id}')" class="p-2 text-slate-400 hover:text-brand-600">
+              <i data-lucide="pencil" class="w-4 h-4"></i>
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.selectActiveBaby = function (id) {
+      state.activeBabyId = id;
+      persistState(false);
+      document.getElementById('stats-category-select').innerHTML = '';
+      refreshAllViews();
+      showToast(`Perfil alternado para ${getActiveBaby().name}`);
+    };
+
+    window.openBabySwitcherModal = function () {
+      switchTab('conta');
+    };
+
+    window.openAddBabyModal = function () {
+      document.getElementById('baby-modal-title').textContent = 'Adicionar Novo Bebê';
+      document.getElementById('edit-baby-id').value = '';
+      document.getElementById('edit-baby-name').value = '';
+      document.getElementById('edit-baby-dob').value = toDateStr(new Date());
+      document.getElementById('edit-baby-wake').value = 60;
+      document.getElementById('baby-modal').classList.remove('hidden');
+    };
+
+    window.openEditBabyModal = function (id) {
+      const b = state.babies.find(x => x.id === id);
+      if (!b) return;
+      document.getElementById('baby-modal-title').textContent = 'Editar Perfil';
+      document.getElementById('edit-baby-id').value = b.id;
+      document.getElementById('edit-baby-name').value = b.name;
+      document.getElementById('edit-baby-dob').value = b.dob;
+      document.getElementById('edit-baby-wake').value = b.wakeWindowMinutes;
+      document.getElementById('baby-modal').classList.remove('hidden');
+    };
+
+    window.suggestWakeOnBabyForm = function () {
+      const dob = document.getElementById('edit-baby-dob').value;
+      if (!dob) return;
+      document.getElementById('edit-baby-wake').value = getBabyAgeInfo(dob).guide.wakeMin;
+    };
+
+    window.saveBabyForm = function (e) {
+      e.preventDefault();
+      const id = document.getElementById('edit-baby-id').value;
+      const name = document.getElementById('edit-baby-name').value.trim();
+      const dob = document.getElementById('edit-baby-dob').value;
+      const wakeWindowMinutes = parseInt(document.getElementById('edit-baby-wake').value, 10) || 90;
+
+      if (id) {
+        const b = state.babies.find(x => x.id === id);
+        if (b) Object.assign(b, { name, dob, wakeWindowMinutes });
+      } else {
+        const newId = 'baby-' + Date.now();
+        state.babies.push({ id: newId, name, dob, wakeWindowMinutes, napSchedule: 'auto' });
+        state.activeBabyId = newId;
+      }
+
+      persistState(true);
+      closeModal('baby-modal');
+      refreshAllViews();
+      showToast(`Perfil de ${name} salvo!`);
+    };
+
+    let contractionTicker = null;
+    window.openContractionModal = function () {
+      document.getElementById('contraction-modal').classList.remove('hidden');
+      renderContractionsList();
+    };
+
+    window.toggleContractionTimer = function () {
+      const btn = document.getElementById('contraction-toggle-btn');
+      if (!state.contractionTimer) {
+        state.contractionTimer = Date.now();
+        btn.textContent = 'Parar Contração';
+        btn.classList.replace('bg-rose-500', 'bg-slate-800');
+        contractionTicker = setInterval(() => {
+          const sec = Math.floor((Date.now() - state.contractionTimer) / 1000);
+          document.getElementById('contraction-clock').textContent =
+            `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+        }, 500);
+      } else {
+        clearInterval(contractionTicker);
+        const durSec = Math.max(1, Math.round((Date.now() - state.contractionTimer) / 1000));
+        state.contractions.unshift({ id: Date.now(), start: new Date(state.contractionTimer).toISOString(), durSec });
+        state.contractionTimer = null;
+        btn.textContent = 'Iniciar Contração';
+        btn.classList.replace('bg-slate-800', 'bg-rose-500');
+        document.getElementById('contraction-clock').textContent = '00:00';
+        persistState(false);
+        renderContractionsList();
+      }
+    };
+
+    function renderContractionsList() {
+      document.getElementById('contractions-list').innerHTML = (state.contractions || []).slice(0, 10).map(c => `
+        <div class="flex justify-between text-xs p-2.5 rounded-xl bg-slate-50 dark:bg-night-800">
+          <span>Início: <strong>${formatHM(c.start)}</strong></span>
+          <span>Duração: <strong>${c.durSec}s</strong></span>
+        </div>
+      `).join('');
+    }
+
+    window.toggleAIChatDrawer = function () {
+      const drawer = document.getElementById('ai-chat-drawer');
+      drawer.classList.toggle('hidden');
+      if (!drawer.classList.contains('hidden')) renderAIChat();
+    };
+
+    function renderAIChat() {
+      const box = document.getElementById('ai-chat-messages');
+      box.innerHTML = state.chatHistory.map(m => `
+        <div class="flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}">
+          <div class="max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed ${
+            m.role === 'user'
+              ? 'bg-brand-600 text-white rounded-br-sm'
+              : 'bg-slate-100 dark:bg-night-800 text-slate-800 dark:text-slate-100 rounded-bl-sm'
+          }">
+            ${m.text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>')}
+          </div>
+        </div>
+      `).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    window.sendAIPrompt = function (txt) {
+      document.getElementById('ai-chat-input').value = txt;
+      handleAIChatSubmit(new Event('submit'));
+    };
+
+    window.handleAIChatSubmit = async function (e) {
+      e.preventDefault();
+      const inp = document.getElementById('ai-chat-input');
+      const query = inp.value.trim();
+      if (!query) return;
+      inp.value = '';
+
+      state.chatHistory.push({ role: 'user', text: query });
+      renderAIChat();
+
+      const baby = getActiveBaby();
+      const age = getBabyAgeInfo(baby.dob);
+      const recent = state.records.filter(r => r.babyId === baby.id).slice(-10)
+        .map(r => `${ACTIVITIES.find(a => a.id === r.activityId)?.label} às ${formatHM(r.startTime)}`).join(', ');
+
+      try {
+        const apiKey = "";
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+        const sys = `Você é um consultor gentil de sono e rotina infantil. Bebê: ${baby.name}, Idade: ${age.label}, Janela ideal: ${age.guide.wakeText}. Registros recentes: ${recent}. Responda em português de forma acolhedora, prática e curta (máx 3 parágrafos), lembrando que dicas educativas não substituem o pediatra.`;
+
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: query }] }],
+            systemInstruction: { parts: [{ text: sys }] }
+          })
+        });
+        const data = await res.json();
+        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text ||
+          `Para **${baby.name}** (${age.label}), a janela de vigília indicada é de **${age.guide.wakeText}** com **${age.guide.naps}**. Observe os sinais precoces de sono e mantenha um ritual curto de desaceleração.`;
+        state.chatHistory.push({ role: 'model', text: reply });
+      } catch (err) {
+        state.chatHistory.push({
+          role: 'model',
+          text: `Para **${baby.name}** (${age.label}), a janela de vigília recomendada é **${age.guide.wakeText}**. Se a última soneca durou menos de 45 minutos, antecipe a próxima soneca em cerca de 15 minutos.`
+        });
+      }
+      persistState(false);
+      renderAIChat();
+    };
+
+    window.switchTab = function (tab) {
+      ['inicio', 'estatisticas', 'timeline', 'desenvolvimento', 'conta'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
+        const nav = document.getElementById(`nav-${t}`);
+        if (t === tab) {
+          nav.classList.add('tab-active');
+          nav.classList.remove('text-slate-400', 'dark:text-slate-500');
+        } else {
+          nav.classList.remove('tab-active');
+          nav.classList.add('text-slate-400', 'dark:text-slate-500');
+        }
+      });
+      if (tab === 'estatisticas') renderStatistics();
+      if (tab === 'timeline') renderFullTimeline();
+      if (tab === 'desenvolvimento') switchDevSubtab('saltos');
+      if (tab === 'conta') {
+        updateSyncStatusUI();
+        renderBabiesList();
+      }
+      lucide.createIcons();
+    };
+
+    window.toggleDarkMode = function () {
+      state.darkMode = !state.darkMode;
+      persistState(false);
+      applyDarkMode();
+    };
+
+    function applyDarkMode() {
+      document.documentElement.classList.toggle('dark', state.darkMode);
+      document.getElementById('theme-icon').setAttribute('data-lucide', state.darkMode ? 'sun' : 'moon');
+      lucide.createIcons();
+    }
+
+    window.closeModal = function (id) {
+      document.getElementById(id).classList.add('hidden');
+    };
+
+    window.exportBackupJSON = function () {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `nana-rotina-familia-${toDateStr(new Date())}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup JSON exportado!');
+    };
+
+    window.importBackupJSON = function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed && parsed.babies) {
+            state = { ...createInitialState(), ...parsed };
+            persistState(true);
+            refreshAllViews();
+            showToast('Backup importado e sincronizado!');
+          }
+        } catch (err) {
+          showToast('Arquivo inválido.', 'error');
+        }
+      };
+      reader.readAsText(file);
+    };
+
+    function populateFilterSelects() {
+      const optionsHtml = `<option value="all">Todas as 20 atividades</option>` +
+        ACTIVITIES.map(a => `<option value="${a.id}">${a.label}</option>`).join('');
+      document.getElementById('home-category-filter').innerHTML = optionsHtml;
+      document.getElementById('timeline-filter-cat').innerHTML = optionsHtml;
+    }
+
+    function refreshAllViews() {
+      const baby = getActiveBaby();
+      const age = getBabyAgeInfo(baby.dob);
+      document.getElementById('header-baby-name').textContent = baby.name;
+      document.getElementById('header-baby-avatar').textContent = baby.name[0].toUpperCase();
+      document.getElementById('header-baby-age').textContent = age.label;
+
+      renderActivitiesCarousel();
+      renderRuler24h();
+      updateSweetSpotCard();
+      renderHomeRecords();
+      renderActiveTimerBanner();
+      lucide.createIcons();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      populateFilterSelects();
+      applyDarkMode();
+      refreshAllViews();
+      updateSyncStatusUI();
+      startRealtimeSyncLoop();
+      setInterval(() => {
+        updateSweetSpotCard();
+        renderRuler24h();
+      }, 30000);
+    });
+  </script>
+</body>
+</html>

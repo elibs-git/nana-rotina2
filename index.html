@@ -806,18 +806,12 @@
         contractionTimer: null,
         contractions: [],
         records: [],
-        growthRecords: [
-          { id: 'g-1', babyId, date: defaultBirthDate(60), weight: 5.4, height: 58.0, head: 39.0 },
-          { id: 'g-2', babyId, date: defaultBirthDate(30), weight: 6.2, height: 61.5, head: 40.5 },
-          { id: 'g-3', babyId, date: defaultBirthDate(3), weight: 6.9, height: 63.8, head: 41.6 }
-        ],
+        growthRecords: [],
         milestones: {},
         milkStash: {
-          fridgeMl: 180,
-          freezerMl: 450,
-          logs: [
-            { id: 'st-1', date: new Date().toISOString(), location: 'fridge', ml: 180, action: 'add', note: 'Ordenha inicial' }
-          ]
+          fridgeMl: 0,
+          freezerMl: 0,
+          logs: []
         },
         chatHistory: [
           { role: 'model', text: 'Olá! Sou seu Assistente de Sono & Rotina. Todos os registros da família são sincronizados automaticamente na nuvem.' }
@@ -2328,15 +2322,38 @@ ${lastGrowth ? `📏 Últimas medidas: ${lastGrowth.weight}kg • ${lastGrowth.h
 
       document.getElementById('growth-history-list').innerHTML = [...items].reverse().map(i => `
         <div class="bg-white dark:bg-night-900 p-3 rounded-2xl border border-slate-200/70 dark:border-night-800 flex items-center justify-between text-xs">
-          <span class="font-bold">${new Date(i.date + 'T12:00:00').toLocaleDateString('pt-BR')}</span>
-          <div class="flex gap-3 font-semibold text-slate-600 dark:text-slate-300">
-            <span>⚖️ ${i.weight} kg</span>
-            ${i.height ? `<span>📏 ${i.height} cm</span>` : ''}
-            ${i.head ? `<span>🧠 ${i.head} cm</span>` : ''}
+          <div class="flex flex-col sm:flex-row sm:items-center sm:gap-3 min-w-0">
+            <span class="font-bold">${new Date(i.date + 'T12:00:00').toLocaleDateString('pt-BR')}</span>
+            <div class="flex gap-3 font-semibold text-slate-600 dark:text-slate-300 mt-0.5 sm:mt-0">
+              <span>⚖️ ${i.weight} kg</span>
+              ${i.height ? `<span>📏 ${i.height} cm</span>` : ''}
+              ${i.head ? `<span>🧠 ${i.head} cm</span>` : ''}
+            </div>
           </div>
+          <button type="button" onclick="deleteGrowthRecord('${i.id}')" title="Excluir medição" class="p-2 rounded-xl text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition shrink-0">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+          </button>
         </div>
       `).join('');
+
+      if (items.length === 0) {
+        document.getElementById('growth-history-list').innerHTML = `
+          <div class="bg-white dark:bg-night-900 rounded-2xl p-6 text-center border border-dashed border-slate-200 dark:border-night-800 text-xs text-slate-400">
+            Nenhuma medição de crescimento registrada ainda.
+          </div>
+        `;
+      }
+      lucide.createIcons();
     }
+
+    window.deleteGrowthRecord = function (id) {
+      const target = state.growthRecords.find(g => g.id === id);
+      if (!target) return;
+      state.growthRecords = state.growthRecords.filter(g => g.id !== id);
+      persistState(true);
+      renderGrowthPanel();
+      showToast('Medição excluída e gráfico atualizado!');
+    };
 
     window.saveGrowthRecord = function (e) {
       e.preventDefault();
@@ -2358,18 +2375,50 @@ ${lastGrowth ? `📏 Últimas medidas: ${lastGrowth.weight}kg • ${lastGrowth.h
       document.getElementById('milk-fridge-total').textContent = `${state.milkStash.fridgeMl || 0} ml`;
       document.getElementById('milk-freezer-total').textContent = `${state.milkStash.freezerMl || 0} ml`;
 
-      document.getElementById('milk-stash-logs').innerHTML = (state.milkStash.logs || []).slice(0, 15).map(l => `
-        <div class="bg-white dark:bg-night-900 p-3 rounded-2xl border border-slate-200/70 dark:border-night-800 flex items-center justify-between text-xs">
-          <div>
+      const logs = state.milkStash.logs || [];
+      if (logs.length === 0) {
+        document.getElementById('milk-stash-logs').innerHTML = `
+          <div class="bg-white dark:bg-night-900 rounded-2xl p-6 text-center border border-dashed border-slate-200 dark:border-night-800 text-xs text-slate-400">
+            Nenhuma movimentação no estoque de leite ainda.
+          </div>
+        `;
+        return;
+      }
+
+      document.getElementById('milk-stash-logs').innerHTML = logs.slice(0, 30).map(l => `
+        <div class="bg-white dark:bg-night-900 p-3 rounded-2xl border border-slate-200/70 dark:border-night-800 flex items-center justify-between gap-2 text-xs">
+          <div class="min-w-0">
             <span class="font-bold ${l.action === 'add' ? 'text-emerald-600' : 'text-rose-500'}">
               ${l.action === 'add' ? '+' : '-'}${l.ml} ml (${l.location === 'fridge' ? 'Geladeira' : 'Freezer'})
             </span>
-            <p class="text-[11px] text-slate-400">${l.note || ''}</p>
+            <p class="text-[11px] text-slate-400 truncate">${l.note || ''} • ${formatHM(l.date)}</p>
           </div>
-          <span class="text-[11px] text-slate-400">${formatHM(l.date)}</span>
+          <button type="button" onclick="deleteMilkStashLog('${l.id}')" title="Excluir movimentação" class="p-2 rounded-xl text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition shrink-0">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+          </button>
         </div>
       `).join('');
+      lucide.createIcons();
     }
+
+    window.deleteMilkStashLog = function (id) {
+      const logs = state.milkStash.logs || [];
+      const item = logs.find(l => l.id === id);
+      if (!item) return;
+
+      // Reverte o saldo no estoque (geladeira ou freezer) ao excluir a movimentação
+      const delta = item.action === 'add' ? -item.ml : item.ml;
+      if (item.location === 'fridge') {
+        state.milkStash.fridgeMl = Math.max(0, (state.milkStash.fridgeMl || 0) + delta);
+      } else {
+        state.milkStash.freezerMl = Math.max(0, (state.milkStash.freezerMl || 0) + delta);
+      }
+
+      state.milkStash.logs = logs.filter(l => l.id !== id);
+      persistState(true);
+      renderMilkStashPanel();
+      showToast('Movimentação removida e saldo recalculado!');
+    };
 
     window.addMilkStashManual = function (e) {
       e.preventDefault();

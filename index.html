@@ -93,13 +93,32 @@
   <!-- Notificações visuais na tela -->
   <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-[70] flex flex-col gap-2 w-[92%] max-w-md pointer-events-none"></div>
 
-  <!-- Cabeçalho superior com seletor de bebê, status de sincronização e modo noturno -->
+  <!-- Cabeçalho superior com ícone do bebê sorrindo, status de sincronização e modo noturno -->
   <header class="sticky top-0 z-30 bg-[#FAF8F5]/95 dark:bg-night-950/95 backdrop-blur-md border-b border-slate-200/70 dark:border-night-800 px-3 sm:px-4 py-2.5">
     <div class="max-w-2xl mx-auto flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
         <button type="button" onclick="openBabySwitcherModal()" class="flex items-center gap-2.5 text-left group min-w-0">
-          <div id="header-baby-avatar" class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-500 to-indigo-600 flex items-center justify-center text-white font-display font-extrabold text-base shadow-md shrink-0">
-            J
+          <!-- Ícone do bebê sorrindo em SVG -->
+          <div class="w-10 h-10 rounded-2xl overflow-hidden shadow-md shrink-0 border border-brand-200 dark:border-night-700">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="w-full h-full">
+              <defs>
+                <linearGradient id="hdrBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#8B5CF6"/>
+                  <stop offset="100%" stop-color="#EC4899"/>
+                </linearGradient>
+              </defs>
+              <rect width="512" height="512" fill="url(#hdrBg)"/>
+              <circle cx="118" cy="272" r="36" fill="#FDE6D8"/>
+              <circle cx="394" cy="272" r="36" fill="#FDE6D8"/>
+              <circle cx="256" cy="268" r="142" fill="#FFF1E6"/>
+              <path d="M256 126 C230 92, 285 82, 272 126 C295 104, 315 128, 284 142" fill="none" stroke="#8D5B4C" stroke-width="14" stroke-linecap="round"/>
+              <path d="M188 248 Q206 226 224 248" fill="none" stroke="#3B2F2F" stroke-width="14" stroke-linecap="round"/>
+              <path d="M288 248 Q306 226 324 248" fill="none" stroke="#3B2F2F" stroke-width="14" stroke-linecap="round"/>
+              <ellipse cx="174" cy="286" rx="22" ry="13" fill="#FDA4AF" opacity="0.75"/>
+              <ellipse cx="338" cy="286" rx="22" ry="13" fill="#FDA4AF" opacity="0.75"/>
+              <path d="M214 298 Q256 346 298 298 Z" fill="#FB7185" stroke="#3B2F2F" stroke-width="10" stroke-linejoin="round"/>
+              <path d="M234 316 Q256 332 278 316" fill="none" stroke="#FFE4E6" stroke-width="8" stroke-linecap="round"/>
+            </svg>
           </div>
           <div class="min-w-0">
             <div class="flex items-center gap-1">
@@ -112,9 +131,9 @@
       </div>
 
       <div class="flex items-center gap-1.5 shrink-0">
-        <button type="button" onclick="switchTab('conta')" id="sync-status-pill" class="px-2.5 py-1.5 rounded-full text-[11px] font-bold flex items-center gap-1.5 bg-slate-200/70 dark:bg-night-800 text-slate-600 dark:text-slate-300 transition">
+        <button type="button" onclick="switchTab('conta')" id="sync-status-pill" class="px-2.5 py-1.5 rounded-full text-[11px] font-bold flex items-center gap-1.5 bg-slate-200/70 dark:bg-night-800 text-slate-700 dark:text-slate-200 transition">
           <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-          <span id="sync-text" class="hidden sm:inline">Modo Local</span>
+          <span id="sync-text">Sincronizando...</span>
         </button>
 
         <button type="button" onclick="openContractionModal()" title="Contador de Contrações" class="p-2 rounded-xl bg-white dark:bg-night-800 border border-slate-200/80 dark:border-night-700 text-rose-500 shadow-sm hover:scale-105 transition">
@@ -157,7 +176,7 @@
   <!-- Área principal das abas -->
   <main class="flex-1 max-w-2xl w-full mx-auto px-3 sm:px-4 pt-3 pb-28">
 
-    <!-- Aba Início: ações rápidas, régua 24h, previsão de sono, registro por texto e resumo -->
+    <!-- Aba Início -->
     <section id="view-inicio" class="space-y-4">
       <div>
         <div class="flex items-center justify-between mb-1.5 px-0.5">
@@ -331,7 +350,7 @@
       <div class="bg-white dark:bg-night-900 p-4 rounded-3xl border border-slate-200/80 dark:border-night-800 shadow-sm">
         <div class="flex items-center justify-between mb-2">
           <span id="stats-chart-title" class="text-sm font-bold">Evolução Diária</span>
-          <span class="text-[11px] text-slate-400">100% desbloqueado</span>
+          <span class="text-[11px] text-slate-400">Tempo real</span>
         </div>
         <div class="relative h-56 w-full">
           <canvas id="statsMainChart"></canvas>
@@ -346,7 +365,7 @@
       <div class="flex items-center justify-between gap-2">
         <div>
           <h2 class="font-display font-extrabold text-xl">Linha do Tempo Completa</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Histórico unificado da família</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Histórico sincronizado da família</p>
         </div>
         <button type="button" onclick="copyPediatricianReport()" class="px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-sm flex items-center gap-1.5 transition">
           <i data-lucide="share-2" class="w-4 h-4"></i> Relatório Pediatra
@@ -366,14 +385,14 @@
       <div id="full-timeline-container" class="space-y-4"></div>
     </section>
 
-    <!-- Aba Desenvolvimento, Crescimento e Estoque -->
+    <!-- Aba Desenvolvimento, Marcos, Crescimento e Estoque -->
     <section id="view-desenvolvimento" class="hidden space-y-4">
       <div class="grid grid-cols-3 gap-1.5 p-1 bg-slate-200/70 dark:bg-night-900 rounded-2xl">
         <button type="button" onclick="switchDevSubtab('saltos')" id="dev-sub-saltos" class="py-2 rounded-xl text-xs font-bold bg-white dark:bg-night-800 shadow-sm text-brand-600 dark:text-brand-400">
-          Saltos &amp; Sonecas
+          Saltos &amp; Marcos
         </button>
         <button type="button" onclick="switchDevSubtab('crescimento')" id="dev-sub-crescimento" class="py-2 rounded-xl text-xs font-bold text-slate-500">
-          Crescimento OMS
+          Crescimento
         </button>
         <button type="button" onclick="switchDevSubtab('estoque')" id="dev-sub-estoque" class="py-2 rounded-xl text-xs font-bold text-slate-500">
           Estoque de Leite
@@ -382,6 +401,16 @@
 
       <div id="dev-panel-saltos" class="space-y-4">
         <div id="current-stage-card" class="bg-gradient-to-br from-amber-50 to-orange-50 dark:from-night-800 dark:to-night-900 border border-amber-200/80 dark:border-amber-900/40 rounded-3xl p-5 space-y-3"></div>
+
+        <div class="bg-white dark:bg-night-900 p-4 rounded-3xl border border-slate-200/80 dark:border-night-800 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-sm flex items-center gap-2">
+              <i data-lucide="award" class="w-4 h-4 text-brand-500"></i> Marcos de Desenvolvimento
+            </h3>
+            <span id="milestones-progress-text" class="text-[11px] font-extrabold text-brand-600 dark:text-brand-400">0/6</span>
+          </div>
+          <div id="milestones-checklist" class="space-y-2"></div>
+        </div>
 
         <div class="bg-white dark:bg-night-900 p-4 rounded-3xl border border-slate-200/80 dark:border-night-800 space-y-2.5">
           <h3 class="font-display font-bold text-sm flex items-center gap-2">
@@ -477,42 +506,41 @@
       </div>
     </section>
 
-    <!-- Aba Conta, Família & Sincronização -->
+    <!-- Aba Conta, Família & Sincronização em Tempo Real -->
     <section id="view-conta" class="hidden space-y-4">
       <div class="bg-white dark:bg-night-900 p-5 rounded-3xl border border-slate-200/80 dark:border-night-800 shadow-sm space-y-4">
         <div class="flex items-start justify-between gap-2">
           <div>
-            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-300">
-              Sincronização em Tempo Real
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
+              Firebase Realtime Database Conectado
             </span>
-            <h2 class="font-display font-extrabold text-lg mt-1">Espaço da Família (Nuvem)</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Conecte com sua conta Google/Gmail e compartilhe o código com seu parceiro(a) ou babá.</p>
+            <h2 class="font-display font-extrabold text-lg mt-1">Sincronização Automática da Família</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Sem necessidade de login Google. Digite o mesmo código no outro aparelho para sincronizar tudo na hora.</p>
           </div>
           <div class="w-10 h-10 rounded-2xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
-            <i data-lucide="cloud" class="w-5 h-5"></i>
+            <i data-lucide="cloud-lightning" class="w-5 h-5"></i>
           </div>
         </div>
 
-        <div id="auth-user-box" class="p-3.5 rounded-2xl bg-slate-50 dark:bg-night-950 border border-slate-200/70 dark:border-night-800 flex items-center justify-between gap-3">
-          <div class="flex items-center gap-3 min-w-0 flex-1">
-            <div id="user-avatar-circle" class="w-10 h-10 rounded-full bg-brand-600 text-white font-bold flex items-center justify-center shrink-0">
-              C
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-night-950 border border-slate-200/70 dark:border-night-800 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-full bg-brand-600 text-white font-bold flex items-center justify-center shrink-0">
+              <i data-lucide="refresh-cw" class="w-4 h-4"></i>
             </div>
-            <div class="min-w-0 flex-1">
-              <label for="caregiver-name-input" class="text-[10px] font-bold uppercase text-slate-400 block">Seu Nome nos Registros</label>
-              <input id="caregiver-name-input" type="text" onchange="updateCaregiverName(this.value)" placeholder="Ex: Mamãe, Papai, Vovó" class="w-full bg-transparent font-bold text-sm text-slate-800 dark:text-slate-100 focus:outline-none truncate" />
-              <p id="auth-user-email" class="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium truncate">Sincronização direta ativa sem login Google</p>
+            <div class="min-w-0">
+              <p id="account-sync-status-title" class="font-bold text-sm truncate">Sincronizando...</p>
+              <p id="account-sync-status-sub" class="text-[11px] text-slate-400 truncate">Banco: nana-rotina-default-rtdb.firebaseio.com</p>
             </div>
           </div>
-          <button type="button" onclick="forceCloudSyncNow()" class="px-3.5 py-2 rounded-xl bg-brand-50 dark:bg-brand-950 border border-brand-200 dark:border-brand-800 text-brand-700 dark:text-brand-300 text-xs font-bold shadow-sm hover:bg-brand-100 transition shrink-0 flex items-center gap-1.5">
-            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Sincronizar
+          <button type="button" onclick="forceCloudSyncNow()" class="px-3 py-2 rounded-xl bg-brand-50 dark:bg-night-800 text-brand-700 dark:text-brand-300 text-xs font-bold shrink-0">
+            Sincronizar agora
           </button>
         </div>
 
         <div class="space-y-2.5 pt-1">
           <label class="text-xs font-bold text-slate-600 dark:text-slate-300 block">Código de Convite da Família</label>
           <div class="flex gap-2">
-            <input id="family-code-input" type="text" placeholder="Ex: FAM-8492" class="flex-1 uppercase font-mono font-bold tracking-wider rounded-2xl bg-slate-50 dark:bg-night-800 border border-slate-200 dark:border-night-700 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            <input id="family-code-input" type="text" placeholder="Ex: FAM-8973" class="flex-1 uppercase font-mono font-bold tracking-wider rounded-2xl bg-slate-50 dark:bg-night-800 border border-slate-200 dark:border-night-700 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
             <button type="button" onclick="joinFamilySpace()" class="px-4 py-2.5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs shrink-0">
               Conectar
             </button>
@@ -521,7 +549,7 @@
             </button>
           </div>
           <p class="text-[11px] text-slate-400">
-            Envie este código para o outro cuidador digitar aqui. Todas as atualizações serão sincronizadas instantaneamente.
+            Envie este código para o outro cuidador digitar aqui. Cada registro, edição ou exclusão sincroniza automaticamente.
           </p>
         </div>
       </div>
@@ -537,7 +565,7 @@
       </div>
 
       <div class="bg-white dark:bg-night-900 p-5 rounded-3xl border border-slate-200/80 dark:border-night-800 shadow-sm space-y-3">
-        <h3 class="font-display font-bold text-base">Backup &amp; Segurança</h3>
+        <h3 class="font-display font-bold text-base">Backup Extra (Segurança JSON)</h3>
         <div class="grid grid-cols-2 gap-2.5">
           <button type="button" onclick="exportBackupJSON()" class="py-3 px-3 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-bold text-xs flex items-center justify-center gap-1.5 border border-indigo-200/70 dark:border-indigo-800">
             <i data-lucide="download" class="w-4 h-4"></i> Exportar JSON
@@ -583,7 +611,7 @@
     </div>
   </nav>
 
-  <!-- Modal de registro de atividades -->
+  <!-- Modal de registro/edição de atividades -->
   <div id="record-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white dark:bg-night-900 w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 space-y-4 border border-slate-200 dark:border-night-800 shadow-2xl max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between">
@@ -691,8 +719,11 @@
     </div>
   </div>
 
-  <!-- Lógica principal e sincronização em nuvem -->
-  <script type="module">
+  <!-- Lógica principal e sincronização direta com Firebase Realtime Database -->
+  <script>
+    const FIREBASE_DB_URL = 'https://nana-rotina-default-rtdb.firebaseio.com';
+    const LOCAL_KEY = 'nana_rotina_rtdb_v1';
+
     const ACTIVITIES = [
       { id: 'breastfeeding', label: 'Amamentação', icon: 'heart', bg: 'bg-pink-500', hex: '#ec4899', mode: 'timer_side', groupDefault: 'Alimentação' },
       { id: 'bottle', label: 'Mamadeira', icon: 'milk', bg: 'bg-sky-500', hex: '#0ea5e9', mode: 'volume', unit: 'ml', step: 10, defaultVal: 120, groupDefault: 'Alimentação' },
@@ -728,15 +759,21 @@
       { minM: 18, maxM: 48, label: '18 a 24+ meses', wakeMin: 300, wakeText: '4h 30m a 5h 30m', naps: '1 soneca', sleepTotal: '11–14h', leap: 'Autonomia crescente e necessidade de ritual previsível antes de dormir.' }
     ];
 
-    const LOCAL_KEY = 'nana_rotina_pwa_v1';
-    const RTDB_BASE_URL = 'https://nana-rotina-default-rtdb.firebaseio.com';
-    const SYNC_POLL_INTERVAL_MS = 4000;
+    const MILESTONES_LIST = [
+      { id: 'm1', title: 'Primeiro sorriso social', ageHint: '~6–8 semanas' },
+      { id: 'm2', title: 'Sustenta a cabeça firme', ageHint: '~2–4 meses' },
+      { id: 'm3', title: 'Rola de bruços para barriga para cima', ageHint: '~4–6 meses' },
+      { id: 'm4', title: 'Senta com apoio / sem apoio', ageHint: '~6–8 meses' },
+      { id: 'm5', title: 'Pinça com polegar e indicador', ageHint: '~8–10 meses' },
+      { id: 'm6', title: 'Primeiras palavras ou passos', ageHint: '~10–14 meses' }
+    ];
 
-    let caregiverName = 'Cuidador';
-    let syncStatus = 'syncing'; // 'live' | 'syncing' | 'offline' | 'error'
-    let syncTimerId = null;
-    let isSyncingNow = false;
-    let lastRemoteUpdatedAt = '';
+    let syncStatus = 'syncing'; // 'synced' | 'syncing' | 'offline'
+    let lastSyncFingerprint = '';
+    let isPushingCloud = false;
+    let pollIntervalId = null;
+
+    function toDateStr(d) {
       const y = d.getFullYear();
       const m = String(d.getMonth() + 1).padStart(2, '0');
       const day = String(d.getDate()).padStart(2, '0');
@@ -749,61 +786,8 @@
       return toDateStr(d);
     }
 
-    function generateDemoRecords(babyId) {
-      const now = new Date();
-      const recs = [];
-      const nightStart = new Date(now);
-      nightStart.setDate(nightStart.getDate() - 1);
-      nightStart.setHours(20, 30, 0, 0);
-      const nightEnd = new Date(now);
-      nightEnd.setHours(6, 45, 0, 0);
-
-      if (now > nightEnd) {
-        recs.push({
-          id: 'r-demo-1', babyId, activityId: 'sleep', subType: 'night',
-          startTime: nightStart.toISOString(), endTime: nightEnd.toISOString(),
-          durationMinutes: 615, group: 'Sono', notes: 'Sono noturno tranquilo', authorName: 'Você'
-        });
-        const f1 = new Date(now); f1.setHours(7, 10, 0, 0);
-        recs.push({
-          id: 'r-demo-2', babyId, activityId: 'breastfeeding', subType: 'left',
-          startTime: f1.toISOString(), endTime: new Date(f1.getTime() + 18 * 60000).toISOString(),
-          durationMinutes: 18, group: 'Alimentação', notes: 'Mamou super bem', authorName: 'Você'
-        });
-        const d1 = new Date(now); d1.setHours(7, 35, 0, 0);
-        recs.push({
-          id: 'r-demo-3', babyId, activityId: 'diaper', subType: 'wet',
-          startTime: d1.toISOString(), group: 'Higiene', notes: '', authorName: 'Você'
-        });
-      }
-
-      for (let i = 1; i <= 6; i++) {
-        const day = new Date(now); day.setDate(day.getDate() - i);
-        const sN = new Date(day); sN.setHours(20, 0, 0, 0);
-        const eN = new Date(day); eN.setDate(eN.getDate() + 1); eN.setHours(6, 30, 0, 0);
-        recs.push({
-          id: `r-h-n-${i}`, babyId, activityId: 'sleep', subType: 'night',
-          startTime: sN.toISOString(), endTime: eN.toISOString(), durationMinutes: 610 + (i % 3) * 20,
-          group: 'Sono', notes: '', authorName: 'Você'
-        });
-        const sD = new Date(day); sD.setHours(9, 30, 0, 0);
-        const eD = new Date(day); eD.setHours(11, 15, 0, 0);
-        recs.push({
-          id: `r-h-d-${i}`, babyId, activityId: 'sleep', subType: 'nap',
-          startTime: sD.toISOString(), endTime: eD.toISOString(), durationMinutes: 105 + (i % 2) * 30,
-          group: 'Sono', notes: '', authorName: 'Você'
-        });
-        const bD = new Date(day); bD.setHours(13, 0, 0, 0);
-        recs.push({
-          id: `r-h-b-${i}`, babyId, activityId: 'bottle', value: 120 + (i % 2) * 30, unit: 'ml',
-          startTime: bD.toISOString(), group: 'Alimentação', notes: '', authorName: 'Você'
-        });
-      }
-      return recs;
-    }
-
     function createInitialState() {
-      const babyId = 'baby-1';
+      const babyId = 'baby-joshua';
       return {
         familyCode: 'FAM-8973',
         darkMode: false,
@@ -813,7 +797,7 @@
           {
             id: babyId,
             name: 'Joshua',
-            dob: defaultBirthDate(120),
+            dob: defaultBirthDate(90),
             wakeWindowMinutes: 105,
             napSchedule: 'auto'
           }
@@ -821,305 +805,24 @@
         activeTimer: null,
         contractionTimer: null,
         contractions: [],
-        records: generateDemoRecords(babyId),
+        records: [],
         growthRecords: [
-          { id: 'g-1', babyId, date: defaultBirthDate(90), weight: 4.5, height: 55, head: 37.5 },
-          { id: 'g-2', babyId, date: defaultBirthDate(60), weight: 5.6, height: 59, head: 39.2 },
-          { id: 'g-3', babyId, date: defaultBirthDate(30), weight: 6.4, height: 62, head: 40.8 },
-          { id: 'g-4', babyId, date: defaultBirthDate(2), weight: 7.1, height: 64.5, head: 41.9 }
+          { id: 'g-1', babyId, date: defaultBirthDate(60), weight: 5.4, height: 58.0, head: 39.0 },
+          { id: 'g-2', babyId, date: defaultBirthDate(30), weight: 6.2, height: 61.5, head: 40.5 },
+          { id: 'g-3', babyId, date: defaultBirthDate(3), weight: 6.9, height: 63.8, head: 41.6 }
         ],
+        milestones: {},
         milkStash: {
           fridgeMl: 180,
           freezerMl: 450,
           logs: [
-            { id: 'st-1', date: new Date().toISOString(), location: 'fridge', ml: 180, action: 'add', note: 'Ordenha da manhã' }
+            { id: 'st-1', date: new Date().toISOString(), location: 'fridge', ml: 180, action: 'add', note: 'Ordenha inicial' }
           ]
         },
         chatHistory: [
-          { role: 'model', text: 'Olá! Sou seu Assistente de Sono & Rotina. Acompanho os registros da família para ajudar com sonecas, alimentação e desenvolvimento. Como posso ajudar?' }
-        ]
-      };
-    }
-
-    function loadLocalState() {
-      try {
-        const raw = localStorage.getItem(LOCAL_KEY);
-        if (!raw) return createInitialState();
-        const parsed = JSON.parse(raw);
-        if (parsed.caregiverName) caregiverName = parsed.caregiverName;
-        return { ...createInitialState(), ...parsed };
-      } catch (e) {
-        return createInitialState();
-      }
-    }
-
-    let state = loadLocalState();
-
-    function getFamilyEndpoint(code = state.familyCode) {
-      const cleanCode = (code || 'FAM-8973').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
-      return `${RTDB_BASE_URL}/families/${cleanCode}.json`;
-    }
-
-    async function pushStateToRealtimeDB(forceOverwrite = false) {
-      if (!navigator.onLine) {
-        syncStatus = 'offline';
-        updateSyncStatusUI();
-        return;
-      }
-
-      isSyncingNow = true;
-      syncStatus = 'syncing';
-      updateSyncStatusUI();
-
-      try {
-        const updatedAt = new Date().toISOString();
-        const payload = {
-          familyCode: (state.familyCode || 'FAM-8973').trim().toUpperCase(),
-          babies: state.babies,
-          records: state.records.slice(-500),
-          growthRecords: state.growthRecords,
-          milkStash: state.milkStash,
-          updatedAt,
-          updatedBy: caregiverName || 'Cuidador'
-        };
-
-        const res = await fetch(getFamilyEndpoint(), {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-
-        if (!res.ok) {
-          throw new Error(`HTTP ${res.status}`);
-        }
-
-        lastRemoteUpdatedAt = updatedAt;
-        syncStatus = 'live';
-      } catch (err) {
-        console.error('Erro ao enviar para Firebase Realtime Database:', err);
-        syncStatus = 'error';
-      } finally {
-        isSyncingNow = false;
-        updateSyncStatusUI();
-      }
-    }
-
-    async function pullStateFromRealtimeDB(showFeedback = false) {
-      if (!navigator.onLine) {
-        syncStatus = 'offline';
-        updateSyncStatusUI();
-        if (showFeedback) showToast('Sem conexão com a internet no momento.', 'error');
-        return;
-      }
-
-      if (isSyncingNow) return;
-      isSyncingNow = true;
-      syncStatus = 'syncing';
-      updateSyncStatusUI();
-
-      try {
-        const res = await fetch(`${getFamilyEndpoint()}?t=${Date.now()}`, {
-          method: 'GET',
-          cache: 'no-store'
-        });
-
-        if (!res.ok) {
-          throw new Error(`HTTP ${res.status}`);
-        }
-
-        const remoteData = await res.json();
-
-        if (!remoteData) {
-          // Ainda não existe registro na nuvem para esse código: publica o estado atual
-          await pushStateToRealtimeDB(true);
-          if (showFeedback) showToast(`Espaço ${state.familyCode} criado na nuvem!`);
-          return;
-        }
-
-        const remoteUpdatedAt = remoteData.updatedAt || '';
-        const hasNewRemoteData = remoteUpdatedAt && remoteUpdatedAt !== lastRemoteUpdatedAt;
-
-        if (hasNewRemoteData || !lastRemoteUpdatedAt) {
-          lastRemoteUpdatedAt = remoteUpdatedAt;
-          if (Array.isArray(remoteData.babies) && remoteData.babies.length > 0) {
-            state.babies = remoteData.babies;
-          }
-          if (Array.isArray(remoteData.records)) {
-            state.records = remoteData.records;
-          }
-          if (Array.isArray(remoteData.growthRecords)) {
-            state.growthRecords = remoteData.growthRecords;
-          }
-          if (remoteData.milkStash) {
-            state.milkStash = remoteData.milkStash;
-          }
-          if (!state.babies.find(b => b.id === state.activeBabyId)) {
-            state.activeBabyId = state.babies[0].id;
-          }
-
-          localStorage.setItem(LOCAL_KEY, JSON.stringify({ ...state, caregiverName }));
-          refreshAllViews();
-          if (showFeedback) {
-            showToast(`Sincronizado com ${state.familyCode}!`);
-          }
-        }
-
-        syncStatus = 'live';
-      } catch (err) {
-        console.error('Erro ao buscar dados do Firebase Realtime Database:', err);
-        syncStatus = 'error';
-        if (showFeedback) showToast('Não foi possível sincronizar agora.', 'error');
-      } finally {
-        isSyncingNow = false;
-        updateSyncStatusUI();
-      }
-    }
-
-    function startRealtimeSyncLoop() {
-      if (syncTimerId) clearInterval(syncTimerId);
-      pullStateFromRealtimeDB(false);
-      syncTimerId = setInterval(() => {
-        if (document.visibilityState === 'visible') {
-          pullStateFromRealtimeDB(false);
-        }
-      }, SYNC_POLL_INTERVAL_MS);
-
-      window.addEventListener('online', () => {
-        syncStatus = 'syncing';
-        updateSyncStatusUI();
-        pullStateFromRealtimeDB(false);
-      });
-
-      window.addEventListener('offline', () => {
-        syncStatus = 'offline';
-        updateSyncStatusUI();
-      });
-
-      document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible') {
-          pullStateFromRealtimeDB(false);
-        }
-      });
-    }
-
-    async function persistState(pushToCloud = true) {
-      try {
-        localStorage.setItem(LOCAL_KEY, JSON.stringify({ ...state, caregiverName }));
-      } catch (e) {}
-
-      if (pushToCloud) {
-        await pushStateToRealtimeDB(true);
-      }
-    }
-
-    window.updateCaregiverName = function (val) {
-      caregiverName = (val || '').trim() || 'Cuidador';
-      persistState(false);
-      updateSyncStatusUI();
-      showToast(`Nome atualizado para "${caregiverName}"`);
-    };
-
-    window.forceCloudSyncNow = function () {
-      pullStateFromRealtimeDB(true);
-    };
-
-    window.joinFamilySpace = async function () {
-      const input = document.getElementById('family-code-input');
-      const code = input.value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
-      if (!code || code.length < 4) {
-        showToast('Digite um código válido (ex: FAM-8973).', 'error');
-        return;
-      }
-      state.familyCode = code;
-      lastRemoteUpdatedAt = '';
-      localStorage.setItem(LOCAL_KEY, JSON.stringify({ ...state, caregiverName }));
-      await pullStateFromRealtimeDB(true);
-    };
-
-    window.copyFamilyInvite = function () {
-      const text = `Entre no nosso acompanhamento do bebê no Nana & Rotina usando o Código da Família: *${state.familyCode}*`;
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      showToast('Código da família copiado! Envie para o outro cuidador.');
-    };
-
-    function updateSyncStatusUI() {
-      const dot = document.getElementById('sync-dot');
-      const text = document.getElementById('sync-text');
-      const nameInput = document.getElementById('caregiver-name-input');
-      const emailEl = document.getElementById('auth-user-email');
-      const avatarEl = document.getElementById('user-avatar-circle');
-      const codeInput = document.getElementById('family-code-input');
-
-      if (codeInput && document.activeElement !== codeInput) {
-        codeInput.value = state.familyCode || 'FAM-8973';
-      }
-      if (nameInput && document.activeElement !== nameInput) {
-        nameInput.value = caregiverName || 'Cuidador';
-      }
-      if (avatarEl) {
-        avatarEl.textContent = (caregiverName || 'C')[0].toUpperCase();
-      }
-
-      if (syncStatus === 'live') {
-        if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
-        if (text) text.textContent = `Sincronizado (${state.familyCode})`;
-        if (emailEl) {
-          emailEl.className = 'text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold truncate';
-          emailEl.textContent = `Sincronizado em Tempo Real • Código ${state.familyCode}`;
-        }
-      } else if (syncStatus === 'syncing') {
-        if (dot) dot.className = 'w-2 h-2 rounded-full bg-sky-400 animate-pulse';
-        if (text) text.textContent = 'Sincronizando...';
-        if (emailEl) {
-          emailEl.className = 'text-[11px] text-sky-600 dark:text-sky-400 font-semibold truncate';
-          emailEl.textContent = `Sincronizando com ${state.familyCode}...`;
-        }
-      } else if (syncStatus === 'offline') {
-        if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-400';
-        if (text) text.textContent = 'Modo Local / Offline';
-        if (emailEl) {
-          emailEl.className = 'text-[11px] text-amber-600 dark:text-amber-400 font-semibold truncate';
-          emailEl.textContent = 'Modo Local / Offline (envia assim que voltar a internet)';
-        }
-      } else {
-        if (dot) dot.className = 'w-2 h-2 rounded-full bg-rose-500';
-        if (text) text.textContent = 'Erro de Conexão';
-        if (emailEl) {
-          emailEl.className = 'text-[11px] text-rose-600 dark:text-rose-400 font-semibold truncate';
-          emailEl.textContent = 'Erro de Conexão com a nuvem — toque em Sincronizar';
-        }
-      }
-    }
-
-    function getAuthorName() {
-      return caregiverName || 'Cuidador';
-    }
+          { role: 'model', text: 'Olá! Sou seu Assistente de Sono & Rotina. Todos os registros da família são sincronizados automaticamente na nuvem.' }
         ],
-        activeTimer: null,
-        contractionTimer: null,
-        contractions: [],
-        records: generateDemoRecords(babyId),
-        growthRecords: [
-          { id: 'g-1', babyId, date: defaultBirthDate(90), weight: 4.5, height: 55, head: 37.5 },
-          { id: 'g-2', babyId, date: defaultBirthDate(60), weight: 5.6, height: 59, head: 39.2 },
-          { id: 'g-3', babyId, date: defaultBirthDate(30), weight: 6.4, height: 62, head: 40.8 },
-          { id: 'g-4', babyId, date: defaultBirthDate(2), weight: 7.1, height: 64.5, head: 41.9 }
-        ],
-        milkStash: {
-          fridgeMl: 180,
-          freezerMl: 450,
-          logs: [
-            { id: 'st-1', date: new Date().toISOString(), location: 'fridge', ml: 180, action: 'add', note: 'Ordenha da manhã' }
-          ]
-        },
-        chatHistory: [
-          { role: 'model', text: 'Olá! Sou seu Assistente de Sono & Rotina. Acompanho os registros da família para ajudar com sonecas, alimentação e desenvolvimento. Como posso ajudar?' }
-        ]
+        updatedAt: 0
       };
     }
 
@@ -1135,161 +838,211 @@
 
     let state = loadLocalState();
 
-    async function persistState(pushToCloud = true) {
-      try {
-        localStorage.setItem(LOCAL_KEY, JSON.stringify(state));
-      } catch (e) {}
+    function getCloudFamilyUrl(code) {
+      const cleanCode = (code || state.familyCode || 'FAM-8973').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+      return `${FIREBASE_DB_URL}/families/${cleanCode}.json`;
+    }
 
-      if (pushToCloud && firebaseDb && currentUser && state.familyCode) {
-        try {
-          const familyDocRef = doc(firebaseDb, 'artifacts', appId, 'public', 'data', 'families', state.familyCode.toUpperCase());
-          const payload = {
-            babies: state.babies,
-            records: state.records.slice(-400),
-            growthRecords: state.growthRecords,
-            milkStash: state.milkStash,
-            updatedAt: new Date().toISOString(),
-            updatedBy: currentUser.displayName || currentUser.email || 'Cuidador'
-          };
-          await setDoc(familyDocRef, payload, { merge: true });
-        } catch (err) {
-          console.error('Erro ao sincronizar na nuvem:', err);
-        }
+    function updateSyncBadgeUI() {
+      const dot = document.getElementById('sync-dot');
+      const text = document.getElementById('sync-text');
+      const titleEl = document.getElementById('account-sync-status-title');
+      const subEl = document.getElementById('account-sync-status-sub');
+      const codeInput = document.getElementById('family-code-input');
+
+      if (codeInput && document.activeElement !== codeInput) {
+        codeInput.value = state.familyCode || 'FAM-8973';
+      }
+
+      if (syncStatus === 'synced') {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+        text.textContent = 'Sincronizado na Nuvem';
+        if (titleEl) titleEl.textContent = 'Sincronizado na Nuvem';
+        if (subEl) subEl.textContent = `Código ${state.familyCode} • Tempo real ativo`;
+      } else if (syncStatus === 'syncing') {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+        text.textContent = 'Sincronizando...';
+        if (titleEl) titleEl.textContent = 'Sincronizando...';
+        if (subEl) subEl.textContent = `Atualizando código ${state.familyCode}...`;
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-rose-500';
+        text.textContent = 'Modo Local / Sem Rede';
+        if (titleEl) titleEl.textContent = 'Modo Local / Sem Rede';
+        if (subEl) subEl.textContent = 'Salvo neste aparelho; envia assim que a rede conectar';
       }
     }
 
-    async function initFirebase() {
+    function buildSharedPayload() {
+      return {
+        babies: state.babies,
+        records: state.records.slice(-500),
+        growthRecords: state.growthRecords,
+        milestones: state.milestones || {},
+        milkStash: state.milkStash,
+        updatedAt: state.updatedAt || Date.now()
+      };
+    }
+
+    async function pushToCloud(force = false) {
+      if (!navigator.onLine) {
+        syncStatus = 'offline';
+        updateSyncBadgeUI();
+        return;
+      }
+      const payload = buildSharedPayload();
+      const fingerprint = JSON.stringify(payload);
+      if (!force && fingerprint === lastSyncFingerprint) {
+        syncStatus = 'synced';
+        updateSyncBadgeUI();
+        return;
+      }
+
+      isPushingCloud = true;
+      syncStatus = 'syncing';
+      updateSyncBadgeUI();
+
       try {
-        if (typeof __firebase_config === 'undefined') return;
-        const config = JSON.parse(__firebase_config);
-        const app = initializeApp(config);
-        firebaseAuth = getAuth(app);
-        firebaseDb = getFirestore(app);
-
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(firebaseAuth, __initial_auth_token);
-        } else {
-          await signInAnonymously(firebaseAuth);
-        }
-
-        onAuthStateChanged(firebaseAuth, (user) => {
-          currentUser = user;
-          updateSyncStatusUI();
-          if (user && state.familyCode) {
-            subscribeToFamilyCloud(state.familyCode);
-          }
+        const res = await fetch(getCloudFamilyUrl(state.familyCode), {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: fingerprint
         });
-      } catch (e) {
-        console.warn('Firebase em modo offline:', e);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        lastSyncFingerprint = fingerprint;
+        syncStatus = 'synced';
+      } catch (err) {
+        syncStatus = 'offline';
+      } finally {
+        isPushingCloud = false;
+        updateSyncBadgeUI();
       }
     }
 
-    function subscribeToFamilyCloud(code) {
-      if (!firebaseDb || !currentUser || !code) return;
-      if (unsubscribeFamily) unsubscribeFamily();
+    async function pullFromCloud() {
+      if (isPushingCloud) return;
+      if (!navigator.onLine) {
+        syncStatus = 'offline';
+        updateSyncBadgeUI();
+        return;
+      }
 
-      const cleanCode = code.trim().toUpperCase();
-      const familyDocRef = doc(firebaseDb, 'artifacts', appId, 'public', 'data', 'families', cleanCode);
+      try {
+        const res = await fetch(getCloudFamilyUrl(state.familyCode), { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const cloudData = await res.json();
 
-      unsubscribeFamily = onSnapshot(
-        familyDocRef,
-        (snap) => {
-          if (!snap.exists()) {
-            persistState(true);
-            return;
+        if (!cloudData) {
+          // Primeira vez deste código na nuvem: envia o estado atual
+          await pushToCloud(true);
+          return;
+        }
+
+        const cloudUpdatedAt = cloudData.updatedAt || 0;
+        const localUpdatedAt = state.updatedAt || 0;
+
+        if (cloudUpdatedAt > localUpdatedAt) {
+          if (Array.isArray(cloudData.babies) && cloudData.babies.length) {
+            state.babies = cloudData.babies;
           }
-          const data = snap.data();
-          if (data.babies && data.babies.length) state.babies = data.babies;
-          if (Array.isArray(data.records)) state.records = data.records;
-          if (Array.isArray(data.growthRecords)) state.growthRecords = data.growthRecords;
-          if (data.milkStash) state.milkStash = data.milkStash;
+          if (Array.isArray(cloudData.records)) {
+            state.records = cloudData.records;
+          } else if (cloudData.records && typeof cloudData.records === 'object') {
+            state.records = Object.values(cloudData.records);
+          }
+          if (Array.isArray(cloudData.growthRecords)) {
+            state.growthRecords = cloudData.growthRecords;
+          }
+          if (cloudData.milestones && typeof cloudData.milestones === 'object') {
+            state.milestones = cloudData.milestones;
+          }
+          if (cloudData.milkStash) {
+            state.milkStash = {
+              fridgeMl: cloudData.milkStash.fridgeMl || 0,
+              freezerMl: cloudData.milkStash.freezerMl || 0,
+              logs: Array.isArray(cloudData.milkStash.logs) ? cloudData.milkStash.logs : []
+            };
+          }
+          state.updatedAt = cloudUpdatedAt;
 
           if (!state.babies.find(b => b.id === state.activeBabyId)) {
             state.activeBabyId = state.babies[0].id;
           }
+
           localStorage.setItem(LOCAL_KEY, JSON.stringify(state));
-          updateSyncStatusUI();
+          lastSyncFingerprint = JSON.stringify(buildSharedPayload());
           refreshAllViews();
-        },
-        (error) => {
-          console.error('Erro no listener da família:', error);
         }
-      );
+
+        syncStatus = 'synced';
+        updateSyncBadgeUI();
+      } catch (err) {
+        syncStatus = 'offline';
+        updateSyncBadgeUI();
+      }
     }
 
-    window.signInWithGoogleAccount = async function () {
-      if (!firebaseAuth) {
-        showToast('Autenticação Google indisponível neste ambiente offline.', 'error');
-        return;
-      }
-      try {
-        const provider = new GoogleAuthProvider();
-        const result = await signInWithPopup(firebaseAuth, provider);
-        currentUser = result.user;
-        updateSyncStatusUI();
-        subscribeToFamilyCloud(state.familyCode);
-        showToast(`Conectado como ${currentUser.displayName || currentUser.email}!`);
-      } catch (e) {
-        showToast('Não foi possível abrir o popup do Google neste navegador. O código da família continua ativo!', 'error');
-      }
+    function startRealtimeLoop() {
+      if (pollIntervalId) clearInterval(pollIntervalId);
+      pullFromCloud();
+      pollIntervalId = setInterval(pullFromCloud, 3500);
+      window.addEventListener('online', () => {
+        syncStatus = 'syncing';
+        updateSyncBadgeUI();
+        pushToCloud(true).then(pullFromCloud);
+      });
+      window.addEventListener('offline', () => {
+        syncStatus = 'offline';
+        updateSyncBadgeUI();
+      });
+    }
+
+    window.forceCloudSyncNow = async function () {
+      syncStatus = 'syncing';
+      updateSyncBadgeUI();
+      await pushToCloud(true);
+      await pullFromCloud();
+      showToast('Sincronização com a nuvem concluída!');
     };
 
-    window.joinFamilySpace = function () {
+    function persistState(pushCloud = true) {
+      if (pushCloud) {
+        state.updatedAt = Date.now();
+      }
+      try {
+        localStorage.setItem(LOCAL_KEY, JSON.stringify(state));
+      } catch (e) {}
+      if (pushCloud) {
+        pushToCloud(true);
+      }
+    }
+
+    window.joinFamilySpace = async function () {
       const input = document.getElementById('family-code-input');
-      const code = input.value.trim().toUpperCase();
-      if (!code || code.length < 4) {
-        showToast('Digite um código válido (ex: FAM-8492).', 'error');
+      const code = input.value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+      if (!code || code.length < 3) {
+        showToast('Digite um código válido (ex: FAM-8973).', 'error');
         return;
       }
       state.familyCode = code;
-      persistState(false);
-      subscribeToFamilyCloud(code);
-      showToast(`Conectado ao Espaço da Família: ${code}`);
+      state.updatedAt = 0; // permite puxar o que já existe na nuvem para este código
+      localStorage.setItem(LOCAL_KEY, JSON.stringify(state));
+      lastSyncFingerprint = '';
+      syncStatus = 'syncing';
+      updateSyncBadgeUI();
+      await pullFromCloud();
+      showToast(`Conectado ao Código da Família: ${code}`);
     };
 
     window.copyFamilyInvite = function () {
-      const text = `Entre no nosso acompanhamento do bebê no Nana & Rotina usando o Código da Família: *${state.familyCode}*`;
+      const text = `Entre na nossa rotina do bebê no Nana & Rotina usando o Código da Família: *${state.familyCode}*`;
       const ta = document.createElement('textarea');
       ta.value = text;
       document.body.appendChild(ta);
       ta.select();
       document.execCommand('copy');
       document.body.removeChild(ta);
-      showToast('Código da família copiado! Envie para o outro cuidador.');
+      showToast(`Código ${state.familyCode} copiado!`);
     };
-
-    function updateSyncStatusUI() {
-      const dot = document.getElementById('sync-dot');
-      const text = document.getElementById('sync-text');
-      const nameEl = document.getElementById('auth-user-name');
-      const emailEl = document.getElementById('auth-user-email');
-      const avatarEl = document.getElementById('user-avatar-circle');
-      const codeInput = document.getElementById('family-code-input');
-
-      if (codeInput) codeInput.value = state.familyCode || '';
-
-      if (currentUser && !currentUser.isAnonymous) {
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
-        text.textContent = 'Nuvem Ativa';
-        nameEl.textContent = currentUser.displayName || 'Conta Google';
-        emailEl.textContent = currentUser.email || 'Sincronizado';
-        avatarEl.textContent = (currentUser.displayName || 'G')[0].toUpperCase();
-      } else if (currentUser) {
-        dot.className = 'w-2 h-2 rounded-full bg-sky-400';
-        text.textContent = state.familyCode;
-        nameEl.textContent = 'Cuidador Conectado';
-        emailEl.textContent = `Família ${state.familyCode} (Vincule Gmail acima)`;
-      } else {
-        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
-        text.textContent = 'Modo Local';
-      }
-    }
-
-    function getAuthorName() {
-      if (currentUser && currentUser.displayName) return currentUser.displayName.split(' ')[0];
-      if (currentUser && currentUser.email) return currentUser.email.split('@')[0];
-      return 'Você';
-    }
 
     function getActiveBaby() {
       return state.babies.find(b => b.id === state.activeBabyId) || state.babies[0];
@@ -1337,7 +1090,7 @@
       setTimeout(() => {
         el.style.opacity = '0';
         setTimeout(() => el.remove(), 300);
-      }, 3000);
+      }, 2800);
     };
 
     function renderActivitiesCarousel() {
@@ -1508,7 +1261,6 @@
 
       const lower = raw.toLowerCase();
       const baby = getActiveBaby();
-      const authorName = getAuthorName();
 
       let targetDate = new Date();
       const timeMatch = lower.match(/(\d{1,2})[:h](\d{2})?/);
@@ -1534,8 +1286,7 @@
           unit: 'ml',
           startTime: targetDate.toISOString(),
           group: 'Alimentação',
-          notes: raw,
-          authorName
+          notes: raw
         });
         createdCount++;
       }
@@ -1551,8 +1302,7 @@
           subType,
           startTime: targetDate.toISOString(),
           group: 'Higiene',
-          notes: raw,
-          authorName
+          notes: raw
         });
         createdCount++;
       }
@@ -1567,8 +1317,7 @@
           endTime: new Date(targetDate.getTime() + 45 * 60000).toISOString(),
           durationMinutes: 45,
           group: 'Sono',
-          notes: raw,
-          authorName
+          notes: raw
         });
         createdCount++;
       }
@@ -1580,8 +1329,7 @@
           activityId: 'bath',
           startTime: targetDate.toISOString(),
           group: 'Higiene',
-          notes: raw,
-          authorName
+          notes: raw
         });
         createdCount++;
       }
@@ -1593,8 +1341,7 @@
           activityId: 'other',
           startTime: targetDate.toISOString(),
           group: 'Rotina',
-          notes: raw,
-          authorName
+          notes: raw
         });
         createdCount = 1;
       }
@@ -1602,16 +1349,17 @@
       input.value = '';
       persistState(true);
       refreshAllViews();
-      showToast(`${createdCount} registro(s) criado(s) via Registro Mágico!`);
+      showToast(`${createdCount} registro(s) salvo(s) e sincronizado(s)!`);
     };
 
     let currentModalPhotoBase64 = null;
 
-    window.openActivityModal = function (actId) {
-      const act = ACTIVITIES.find(a => a.id === actId);
+    window.openActivityModal = function (actId, editingRecordId = null) {
+      const existingRec = editingRecordId ? state.records.find(r => r.id === editingRecordId) : null;
+      const act = ACTIVITIES.find(a => a.id === (existingRec ? existingRec.activityId : actId));
       if (!act) return;
 
-      currentModalPhotoBase64 = null;
+      currentModalPhotoBase64 = existingRec?.photo || null;
       const baby = getActiveBaby();
       const lastRec = state.records
         .filter(r => r.babyId === baby.id && r.activityId === act.id)
@@ -1619,28 +1367,28 @@
 
       document.getElementById('modal-act-icon-box').className = `w-11 h-11 rounded-2xl ${act.bg} flex items-center justify-center text-white shadow-sm`;
       document.getElementById('modal-act-icon').setAttribute('data-lucide', act.icon);
-      document.getElementById('modal-act-title').textContent = act.label;
+      document.getElementById('modal-act-title').textContent = existingRec ? `Editar ${act.label}` : act.label;
       document.getElementById('modal-act-last').textContent = lastRec
         ? `Última: ${formatHM(lastRec.startTime)} (${timeAgoShort(lastRec.startTime)})`
         : 'Última: Nunca';
 
-      const now = new Date();
-      const dateVal = state.selectedDate || toDateStr(now);
-      const timeVal = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      const baseDate = existingRec ? new Date(existingRec.startTime) : new Date();
+      const dateVal = existingRec ? toDateStr(baseDate) : (state.selectedDate || toDateStr(baseDate));
+      const timeVal = `${String(baseDate.getHours()).padStart(2, '0')}:${String(baseDate.getMinutes()).padStart(2, '0')}`;
 
       let specificFieldsHtml = '';
 
-      if (act.mode === 'timer_side' || act.mode === 'pumping') {
+      if (!existingRec && (act.mode === 'timer_side' || act.mode === 'pumping')) {
         specificFieldsHtml += `
           <div class="grid grid-cols-2 gap-2">
             <label class="cursor-pointer">
-              <input type="radio" name="act-side" value="left" checked class="peer hidden">
+              <input type="radio" name="act-side" value="left" ${(!existingRec || existingRec.subType === 'left') ? 'checked' : ''} class="peer hidden">
               <div class="p-3 rounded-2xl border border-slate-200 dark:border-night-700 peer-checked:border-brand-500 peer-checked:bg-brand-50 dark:peer-checked:bg-brand-950/40 text-center font-bold text-xs">
                 👈 Esquerdo
               </div>
             </label>
             <label class="cursor-pointer">
-              <input type="radio" name="act-side" value="right" class="peer hidden">
+              <input type="radio" name="act-side" value="right" ${existingRec?.subType === 'right' ? 'checked' : ''} class="peer hidden">
               <div class="p-3 rounded-2xl border border-slate-200 dark:border-night-700 peer-checked:border-brand-500 peer-checked:bg-brand-50 dark:peer-checked:bg-brand-950/40 text-center font-bold text-xs">
                 👉 Direito
               </div>
@@ -1657,31 +1405,35 @@
           specificFieldsHtml += `
             <div class="grid grid-cols-2 gap-2">
               <label class="cursor-pointer">
-                <input type="radio" name="sleep-subtype" value="nap" checked class="peer hidden">
+                <input type="radio" name="sleep-subtype" value="nap" ${(!existingRec || existingRec.subType !== 'night') ? 'checked' : ''} class="peer hidden">
                 <div class="p-2.5 rounded-2xl border border-slate-200 dark:border-night-700 peer-checked:border-lime-600 peer-checked:bg-lime-50 dark:peer-checked:bg-lime-950/40 text-center font-bold text-xs">☀️ Soneca</div>
               </label>
               <label class="cursor-pointer">
-                <input type="radio" name="sleep-subtype" value="night" class="peer hidden">
+                <input type="radio" name="sleep-subtype" value="night" ${existingRec?.subType === 'night' ? 'checked' : ''} class="peer hidden">
                 <div class="p-2.5 rounded-2xl border border-slate-200 dark:border-night-700 peer-checked:border-indigo-600 peer-checked:bg-indigo-50 dark:peer-checked:bg-indigo-950/40 text-center font-bold text-xs">🌙 Sono Noturno</div>
               </label>
             </div>
           `;
         }
+        if (!existingRec) {
+          specificFieldsHtml += `
+            <button type="button" onclick="startActivityTimer('${act.id}')" class="w-full py-3 rounded-2xl ${act.bg} text-white font-bold text-xs shadow-md flex items-center justify-center gap-2">
+              <i data-lucide="play" class="w-4 h-4"></i> Começar Cronômetro Agora
+            </button>
+          `;
+        }
         specificFieldsHtml += `
-          <button type="button" onclick="startActivityTimer('${act.id}')" class="w-full py-3 rounded-2xl ${act.bg} text-white font-bold text-xs shadow-md flex items-center justify-center gap-2">
-            <i data-lucide="play" class="w-4 h-4"></i> Começar Cronômetro Agora
-          </button>
           <div>
-            <label class="block text-[11px] font-bold text-slate-400 mb-1">Ou duração já concluída (minutos)</label>
-            <input type="number" id="act-manual-duration" value="30" min="1" max="900" class="w-full rounded-2xl bg-slate-50 dark:bg-night-800 border border-slate-200 dark:border-night-700 px-3.5 py-2 text-sm font-bold" />
+            <label class="block text-[11px] font-bold text-slate-400 mb-1">Duração (minutos)</label>
+            <input type="number" id="act-manual-duration" value="${existingRec?.durationMinutes || 30}" min="1" max="900" class="w-full rounded-2xl bg-slate-50 dark:bg-night-800 border border-slate-200 dark:border-night-700 px-3.5 py-2 text-sm font-bold" />
           </div>
         `;
       }
 
       if (act.mode === 'volume' || act.mode === 'pumping' || act.mode === 'food' || act.mode === 'other') {
-        const def = act.defaultVal || 0;
+        const def = existingRec?.value ?? (act.defaultVal || 0);
         const step = act.step || 10;
-        const unit = act.unit || 'ml';
+        const unit = existingRec?.unit || act.unit || 'ml';
         specificFieldsHtml += `
           <div class="flex items-center justify-center gap-4 py-1">
             <button type="button" onclick="adjustModalStepper(-${step})" class="w-11 h-11 rounded-full bg-sky-500 text-white font-extrabold text-xl flex items-center justify-center shadow">-</button>
@@ -1694,7 +1446,7 @@
         `;
       }
 
-      if (act.id === 'pumping') {
+      if (!existingRec && act.id === 'pumping') {
         specificFieldsHtml += `
           <label class="flex items-center gap-2 text-xs font-semibold text-purple-700 dark:text-purple-300 bg-purple-50 dark:bg-purple-950/40 p-2.5 rounded-xl">
             <input type="checkbox" id="pumping-add-stash" checked class="rounded text-purple-600" />
@@ -1703,7 +1455,7 @@
         `;
       }
 
-      if (act.id === 'bottle') {
+      if (!existingRec && act.id === 'bottle') {
         specificFieldsHtml += `
           <label class="flex items-center gap-2 text-xs font-semibold text-sky-700 dark:text-sky-300 bg-sky-50 dark:bg-sky-950/40 p-2.5 rounded-xl">
             <input type="checkbox" id="bottle-use-stash" class="rounded text-sky-600" />
@@ -1715,27 +1467,28 @@
       if (act.id === 'food') {
         specificFieldsHtml += `
           <div class="flex items-center justify-between gap-2">
-            <input type="text" id="food-item-name" placeholder="Alimento (ex: Banana, Ovo, Papinha)" class="flex-1 rounded-2xl bg-slate-50 dark:bg-night-800 border border-slate-200 dark:border-night-700 px-3 py-2 text-xs" />
+            <input type="text" id="food-item-name" value="${existingRec?.extraTitle || ''}" placeholder="Alimento (ex: Banana, Ovo, Papinha)" class="flex-1 rounded-2xl bg-slate-50 dark:bg-night-800 border border-slate-200 dark:border-night-700 px-3 py-2 text-xs" />
             <label class="flex items-center gap-1.5 text-xs font-bold text-amber-700 dark:text-amber-300 px-2.5 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/40 shrink-0">
-              <input type="checkbox" id="food-allergen" /> Alergênico
+              <input type="checkbox" id="food-allergen" ${existingRec?.isAllergen ? 'checked' : ''} /> Alergênico
             </label>
           </div>
         `;
       }
 
       if (act.mode === 'diaper' || act.mode === 'potty') {
+        const dType = existingRec?.subType || 'wet';
         specificFieldsHtml += `
           <div class="grid grid-cols-3 gap-2">
             <label class="cursor-pointer">
-              <input type="radio" name="diaper-choice" value="wet" checked class="peer hidden">
+              <input type="radio" name="diaper-choice" value="wet" ${dType === 'wet' ? 'checked' : ''} class="peer hidden">
               <div class="p-3 rounded-2xl border border-slate-200 dark:border-night-700 peer-checked:border-emerald-500 peer-checked:bg-emerald-50 dark:peer-checked:bg-emerald-950/40 text-center font-bold text-xs">💧 Molhada / Xixi</div>
             </label>
             <label class="cursor-pointer">
-              <input type="radio" name="diaper-choice" value="poop" class="peer hidden">
+              <input type="radio" name="diaper-choice" value="poop" ${dType === 'poop' ? 'checked' : ''} class="peer hidden">
               <div class="p-3 rounded-2xl border border-slate-200 dark:border-night-700 peer-checked:border-amber-600 peer-checked:bg-amber-50 dark:peer-checked:bg-amber-950/40 text-center font-bold text-xs">💩 Fezes</div>
             </label>
             <label class="cursor-pointer">
-              <input type="radio" name="diaper-choice" value="both" class="peer hidden">
+              <input type="radio" name="diaper-choice" value="both" ${dType === 'both' ? 'checked' : ''} class="peer hidden">
               <div class="p-3 rounded-2xl border border-slate-200 dark:border-night-700 peer-checked:border-brand-500 peer-checked:bg-brand-50 dark:peer-checked:bg-brand-950/40 text-center font-bold text-xs">✨ Ambos</div>
             </label>
           </div>
@@ -1747,7 +1500,7 @@
           <div class="flex items-center justify-center gap-4 py-1">
             <button type="button" onclick="adjustModalStepper(-0.1, true)" class="w-11 h-11 rounded-full bg-rose-500 text-white font-extrabold text-xl flex items-center justify-center shadow">-</button>
             <div class="text-center">
-              <input type="number" id="act-numeric-val" value="36.6" step="0.1" min="34" max="42" class="w-24 text-center font-display font-extrabold text-2xl bg-slate-50 dark:bg-night-800 rounded-2xl py-1.5 border border-slate-200 dark:border-night-700" />
+              <input type="number" id="act-numeric-val" value="${existingRec?.value ?? 36.6}" step="0.1" min="34" max="42" class="w-24 text-center font-display font-extrabold text-2xl bg-slate-50 dark:bg-night-800 rounded-2xl py-1.5 border border-slate-200 dark:border-night-700" />
               <span class="text-xs font-bold text-slate-400 ml-1">°C</span>
             </div>
             <button type="button" onclick="adjustModalStepper(0.1, true)" class="w-11 h-11 rounded-full bg-rose-500 text-white font-extrabold text-xl flex items-center justify-center shadow">+</button>
@@ -1760,14 +1513,14 @@
           : act.mode === 'vaccine' ? 'Nome da vacina (ex: Pentavalente, Rotavírus)'
           : 'Sintoma (ex: Coriza, Cólica, Tosse)';
         specificFieldsHtml += `
-          <input type="text" id="act-extra-title" placeholder="${placeholder}" required class="w-full rounded-2xl bg-slate-50 dark:bg-night-800 border border-slate-200 dark:border-night-700 px-3.5 py-2.5 text-xs sm:text-sm" />
+          <input type="text" id="act-extra-title" value="${existingRec?.extraTitle || ''}" placeholder="${placeholder}" required class="w-full rounded-2xl bg-slate-50 dark:bg-night-800 border border-slate-200 dark:border-night-700 px-3.5 py-2.5 text-xs sm:text-sm" />
           ${act.mode === 'meds' ? `
             <div class="flex gap-2">
-              <input type="number" id="act-numeric-val" value="2" step="0.5" class="flex-1 rounded-2xl bg-slate-50 dark:bg-night-800 border border-slate-200 dark:border-night-700 px-3 py-2 text-sm font-bold" />
+              <input type="number" id="act-numeric-val" value="${existingRec?.value ?? 2}" step="0.5" class="flex-1 rounded-2xl bg-slate-50 dark:bg-night-800 border border-slate-200 dark:border-night-700 px-3 py-2 text-sm font-bold" />
               <select id="act-med-unit" class="rounded-2xl bg-slate-50 dark:bg-night-800 border border-slate-200 dark:border-night-700 px-3 py-2 text-xs font-bold">
-                <option value="gotas">gotas</option>
-                <option value="ml">ml</option>
-                <option value="g">g</option>
+                <option value="gotas" ${(existingRec?.unit || 'gotas') === 'gotas' ? 'selected' : ''}>gotas</option>
+                <option value="ml" ${existingRec?.unit === 'ml' ? 'selected' : ''}>ml</option>
+                <option value="g" ${existingRec?.unit === 'g' ? 'selected' : ''}>g</option>
               </select>
             </div>
           ` : ''}
@@ -1775,20 +1528,21 @@
       }
 
       if (['food', 'doctor', 'timer_reaction', 'other'].includes(act.mode)) {
+        const rVal = existingRec?.reaction || 'liked';
         specificFieldsHtml += `
           <div>
             <label class="block text-[11px] font-bold text-slate-400 mb-1">Reação do Bebê</label>
             <div class="grid grid-cols-3 gap-2">
               <label class="cursor-pointer">
-                <input type="radio" name="act-reaction" value="liked" checked class="peer hidden">
+                <input type="radio" name="act-reaction" value="liked" ${rVal === 'liked' ? 'checked' : ''} class="peer hidden">
                 <div class="p-2 rounded-2xl border border-slate-200 dark:border-night-700 peer-checked:border-emerald-500 peer-checked:bg-emerald-50 dark:peer-checked:bg-emerald-950/40 text-center text-xs font-bold">😊 Curtiu</div>
               </label>
               <label class="cursor-pointer">
-                <input type="radio" name="act-reaction" value="neutral" class="peer hidden">
+                <input type="radio" name="act-reaction" value="neutral" ${rVal === 'neutral' ? 'checked' : ''} class="peer hidden">
                 <div class="p-2 rounded-2xl border border-slate-200 dark:border-night-700 peer-checked:border-amber-500 peer-checked:bg-amber-50 dark:peer-checked:bg-amber-950/40 text-center text-xs font-bold">😐 Neutro</div>
               </label>
               <label class="cursor-pointer">
-                <input type="radio" name="act-reaction" value="disliked" class="peer hidden">
+                <input type="radio" name="act-reaction" value="disliked" ${rVal === 'disliked' ? 'checked' : ''} class="peer hidden">
                 <div class="p-2 rounded-2xl border border-slate-200 dark:border-night-700 peer-checked:border-rose-500 peer-checked:bg-rose-50 dark:peer-checked:bg-rose-950/40 text-center text-xs font-bold">☹️ Não curtiu</div>
               </label>
             </div>
@@ -1796,8 +1550,10 @@
         `;
       }
 
+      const grpVal = existingRec?.group || act.groupDefault;
+
       document.getElementById('modal-act-body').innerHTML = `
-        <form onsubmit="submitActivityForm(event, '${act.id}')" class="space-y-3.5">
+        <form onsubmit="submitActivityForm(event, '${act.id}', '${existingRec?.id || ''}')" class="space-y-3.5">
           ${specificFieldsHtml}
 
           <div class="grid grid-cols-2 gap-2 pt-1">
@@ -1814,18 +1570,18 @@
           <div>
             <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Grupo / Categoria</label>
             <select id="act-group" class="w-full rounded-2xl bg-slate-50 dark:bg-night-800 border border-slate-200 dark:border-night-700 px-3 py-2 text-xs font-semibold">
-              <option value="Rotina" ${act.groupDefault === 'Rotina' ? 'selected' : ''}>Rotina Diária</option>
-              <option value="Sono" ${act.groupDefault === 'Sono' ? 'selected' : ''}>Sono &amp; Descanso</option>
-              <option value="Alimentação" ${act.groupDefault === 'Alimentação' ? 'selected' : ''}>Alimentação</option>
-              <option value="Higiene" ${act.groupDefault === 'Higiene' ? 'selected' : ''}>Higiene</option>
-              <option value="Saúde" ${act.groupDefault === 'Saúde' ? 'selected' : ''}>Saúde &amp; Pediatra</option>
-              <option value="Desenvolvimento" ${act.groupDefault === 'Desenvolvimento' ? 'selected' : ''}>Desenvolvimento</option>
+              <option value="Rotina" ${grpVal === 'Rotina' ? 'selected' : ''}>Rotina Diária</option>
+              <option value="Sono" ${grpVal === 'Sono' ? 'selected' : ''}>Sono &amp; Descanso</option>
+              <option value="Alimentação" ${grpVal === 'Alimentação' ? 'selected' : ''}>Alimentação</option>
+              <option value="Higiene" ${grpVal === 'Higiene' ? 'selected' : ''}>Higiene</option>
+              <option value="Saúde" ${grpVal === 'Saúde' ? 'selected' : ''}>Saúde &amp; Pediatra</option>
+              <option value="Desenvolvimento" ${grpVal === 'Desenvolvimento' ? 'selected' : ''}>Desenvolvimento</option>
             </select>
           </div>
 
           <div>
             <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Notas</label>
-            <textarea id="act-notes" rows="2" placeholder="Adicione observações..." class="w-full rounded-2xl bg-slate-50 dark:bg-night-800 border border-slate-200 dark:border-night-700 px-3.5 py-2 text-xs"></textarea>
+            <textarea id="act-notes" rows="2" placeholder="Adicione observações..." class="w-full rounded-2xl bg-slate-50 dark:bg-night-800 border border-slate-200 dark:border-night-700 px-3.5 py-2 text-xs">${existingRec?.notes || ''}</textarea>
           </div>
 
           <div class="flex items-center justify-between gap-2">
@@ -1833,11 +1589,11 @@
               <i data-lucide="image-plus" class="w-4 h-4 text-brand-600"></i> Anexar Foto
               <input type="file" accept="image/*" onchange="handleModalPhotoUpload(event)" class="hidden" />
             </label>
-            <img id="modal-photo-preview" alt="Prévia da foto" class="hidden w-12 h-12 rounded-xl object-cover border border-slate-200" />
+            <img id="modal-photo-preview" src="${currentModalPhotoBase64 || ''}" alt="Prévia da foto" class="${currentModalPhotoBase64 ? '' : 'hidden'} w-12 h-12 rounded-xl object-cover border border-slate-200" />
           </div>
 
           <button type="submit" class="w-full py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-900 dark:bg-brand-600 dark:hover:bg-brand-700 text-white font-bold text-sm shadow-lg transition">
-            Salvar Registro
+            ${existingRec ? 'Salvar Alterações' : 'Salvar Registro'}
           </button>
         </form>
       `;
@@ -1877,7 +1633,7 @@
       reader.readAsDataURL(file);
     };
 
-    window.submitActivityForm = function (e, actId) {
+    window.submitActivityForm = function (e, actId, editingRecordId = '') {
       e.preventDefault();
       const act = ACTIVITIES.find(a => a.id === actId);
       const baby = getActiveBaby();
@@ -1885,19 +1641,22 @@
       const timeStr = document.getElementById('act-time').value;
       const startIso = new Date(`${dateStr}T${timeStr}:00`).toISOString();
 
+      const existingIdx = editingRecordId ? state.records.findIndex(r => r.id === editingRecordId) : -1;
+      const baseExisting = existingIdx >= 0 ? state.records[existingIdx] : null;
+
       const rec = {
-        id: 'rec-' + Date.now(),
-        babyId: baby.id,
+        id: baseExisting ? baseExisting.id : ('rec-' + Date.now()),
+        babyId: baseExisting ? baseExisting.babyId : baby.id,
         activityId: act.id,
         startTime: startIso,
         group: document.getElementById('act-group').value,
         notes: document.getElementById('act-notes').value.trim(),
-        photo: currentModalPhotoBase64,
-        authorName: getAuthorName()
+        photo: currentModalPhotoBase64
       };
 
       const sideEl = document.querySelector('input[name="act-side"]:checked');
       if (sideEl) rec.subType = sideEl.value;
+      else if (baseExisting?.subType) rec.subType = baseExisting.subType;
 
       const sleepSub = document.querySelector('input[name="sleep-subtype"]:checked');
       if (sleepSub) rec.subType = sleepSub.value;
@@ -1929,27 +1688,32 @@
         rec.isAllergen = document.getElementById('food-allergen')?.checked || false;
       }
 
-      if (act.id === 'pumping' && document.getElementById('pumping-add-stash')?.checked && rec.value > 0) {
-        state.milkStash.fridgeMl += rec.value;
+      if (!baseExisting && act.id === 'pumping' && document.getElementById('pumping-add-stash')?.checked && rec.value > 0) {
+        state.milkStash.fridgeMl = (state.milkStash.fridgeMl || 0) + rec.value;
         state.milkStash.logs.unshift({
           id: 'st-' + Date.now(), date: startIso, location: 'fridge', ml: rec.value, action: 'add', note: 'Ordenha registrada'
         });
       }
 
-      if (act.id === 'bottle' && document.getElementById('bottle-use-stash')?.checked && rec.value > 0) {
-        if (state.milkStash.fridgeMl >= rec.value) {
+      if (!baseExisting && act.id === 'bottle' && document.getElementById('bottle-use-stash')?.checked && rec.value > 0) {
+        if ((state.milkStash.fridgeMl || 0) >= rec.value) {
           state.milkStash.fridgeMl -= rec.value;
         } else {
-          const rem = rec.value - state.milkStash.fridgeMl;
+          const rem = rec.value - (state.milkStash.fridgeMl || 0);
           state.milkStash.fridgeMl = 0;
-          state.milkStash.freezerMl = Math.max(0, state.milkStash.freezerMl - rem);
+          state.milkStash.freezerMl = Math.max(0, (state.milkStash.freezerMl || 0) - rem);
         }
         state.milkStash.logs.unshift({
           id: 'st-' + Date.now(), date: startIso, location: 'fridge', ml: rec.value, action: 'use', note: 'Usado na mamadeira'
         });
       }
 
-      state.records.push(rec);
+      if (existingIdx >= 0) {
+        state.records[existingIdx] = rec;
+      } else {
+        state.records.push(rec);
+      }
+
       persistState(true);
       closeModal('record-modal');
       refreshAllViews();
@@ -1957,7 +1721,7 @@
       if (act.id === 'temp' && rec.value >= 37.8) {
         showToast(`Atenção: Temperatura elevada (${rec.value}°C) registrada!`, 'error');
       } else {
-        showToast(`${act.label} salvo com sucesso!`);
+        showToast(baseExisting ? `${act.label} atualizado e sincronizado!` : `${act.label} salvo e sincronizado!`);
       }
     };
 
@@ -2061,15 +1825,14 @@
         endTime: new Date().toISOString(),
         durationMinutes: mins,
         group: act.groupDefault,
-        notes: '',
-        authorName: getAuthorName()
+        notes: ''
       });
 
       state.activeTimer = null;
       persistState(true);
       renderActiveTimerBanner();
       refreshAllViews();
-      showToast(`${act.label} (${formatDur(mins)}) salvo!`);
+      showToast(`${act.label} (${formatDur(mins)}) salvo e sincronizado!`);
     };
 
     function formatRecordCard(rec) {
@@ -2095,39 +1858,84 @@
       ].filter(Boolean);
 
       return `
-        <div class="bg-white dark:bg-night-900 p-3 rounded-2xl border border-slate-200/70 dark:border-night-800 shadow-sm flex items-center justify-between gap-2.5">
-          <div class="flex items-center gap-3 min-w-0">
+        <div onclick="openActivityModal('${rec.activityId}', '${rec.id}')" class="relative bg-white dark:bg-night-900 p-3 rounded-2xl border border-slate-200/70 dark:border-night-800 shadow-sm hover:border-brand-300 dark:hover:border-brand-700 active:scale-[0.99] transition flex items-center justify-between gap-2.5 cursor-pointer">
+          <div class="flex items-center gap-3 min-w-0 flex-1">
             <div class="w-10 h-10 rounded-full ${act.bg} text-white flex items-center justify-center shrink-0">
               <i data-lucide="${act.icon}" class="w-5 h-5"></i>
             </div>
-            <div class="min-w-0">
+            <div class="min-w-0 flex-1">
               <div class="flex items-center gap-1.5 flex-wrap">
                 <span class="font-bold text-xs sm:text-sm truncate">${act.label}</span>
                 <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-night-800 text-slate-600 dark:text-slate-300">
                   ${badge}
                 </span>
-                ${rec.authorName ? `<span class="text-[10px] text-slate-400">por ${rec.authorName}</span>` : ''}
               </div>
               <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
                 ${subtitleParts.join(' • ')}
               </p>
             </div>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0">
+          <div class="flex items-center gap-1 shrink-0" onclick="event.stopPropagation()">
             ${rec.photo ? `<img src="${rec.photo}" alt="Foto do registro" class="w-9 h-9 rounded-xl object-cover border border-slate-200" />` : ''}
-            <button type="button" onclick="deleteRecord('${rec.id}')" class="p-1.5 rounded-xl text-slate-400 hover:text-rose-500 transition">
-              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            <button type="button" onclick="toggleRecordMenu(event, '${rec.id}')" title="Mais opções" class="p-2 rounded-xl text-slate-400 hover:text-brand-600 hover:bg-slate-100 dark:hover:bg-night-800 transition">
+              <i data-lucide="more-vertical" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div id="rec-menu-${rec.id}" onclick="event.stopPropagation()" class="record-context-menu hidden absolute right-3 top-12 z-40 w-44 bg-white dark:bg-night-800 rounded-2xl shadow-xl border border-slate-200 dark:border-night-700 py-1.5 overflow-hidden">
+            <button type="button" onclick="closeAllRecordMenus(); openActivityModal('${rec.activityId}', '${rec.id}')" class="w-full px-3.5 py-2.5 text-left text-xs font-bold text-slate-700 dark:text-slate-100 hover:bg-brand-50 dark:hover:bg-night-700 flex items-center gap-2">
+              <i data-lucide="pencil" class="w-3.5 h-3.5 text-brand-500"></i> Ver / Editar detalhes
+            </button>
+            <button type="button" onclick="closeAllRecordMenus(); duplicateRecord('${rec.id}')" class="w-full px-3.5 py-2.5 text-left text-xs font-bold text-slate-700 dark:text-slate-100 hover:bg-brand-50 dark:hover:bg-night-700 flex items-center gap-2">
+              <i data-lucide="copy" class="w-3.5 h-3.5 text-indigo-500"></i> Duplicar registro
+            </button>
+            <button type="button" onclick="closeAllRecordMenus(); deleteRecord('${rec.id}')" class="w-full px-3.5 py-2.5 text-left text-xs font-bold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 flex items-center gap-2">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Excluir
             </button>
           </div>
         </div>
       `;
     }
 
+    window.closeAllRecordMenus = function () {
+      document.querySelectorAll('.record-context-menu').forEach(el => el.classList.add('hidden'));
+    };
+
+    window.toggleRecordMenu = function (event, id) {
+      event.stopPropagation();
+      const menu = document.getElementById(`rec-menu-${id}`);
+      if (!menu) return;
+      const isHidden = menu.classList.contains('hidden');
+      closeAllRecordMenus();
+      if (isHidden) menu.classList.remove('hidden');
+    };
+
+    window.duplicateRecord = function (id) {
+      const original = state.records.find(r => r.id === id);
+      if (!original) return;
+      const copy = {
+        ...original,
+        id: 'rec-' + Date.now(),
+        startTime: new Date().toISOString()
+      };
+      if (original.durationMinutes) {
+        copy.endTime = new Date(Date.now() + original.durationMinutes * 60000).toISOString();
+      }
+      state.records.push(copy);
+      persistState(true);
+      refreshAllViews();
+      showToast('Registro duplicado e sincronizado!');
+    };
+
+    document.addEventListener('click', () => {
+      closeAllRecordMenus();
+    });
+
     window.deleteRecord = function (id) {
       state.records = state.records.filter(r => r.id !== id);
       persistState(true);
       refreshAllViews();
-      showToast('Registro excluído.');
+      showToast('Registro excluído e sincronizado!');
     };
 
     window.renderHomeRecords = function () {
@@ -2180,7 +1988,7 @@
           if (r.babyId !== baby.id) return false;
           if (cat !== 'all' && r.activityId !== cat) return false;
           if (query) {
-            const hay = `${r.notes || ''} ${r.extraTitle || ''} ${r.group || ''} ${r.authorName || ''}`.toLowerCase();
+            const hay = `${r.notes || ''} ${r.extraTitle || ''} ${r.group || ''}`.toLowerCase();
             if (!hay.includes(query)) return false;
           }
           return true;
@@ -2230,7 +2038,7 @@ ${lastGrowth ? `📏 Últimas medidas: ${lastGrowth.weight}kg • ${lastGrowth.h
 • Sono total: ${formatDur(sleepMins)}
 • Alimentações: ${feeds}x
 • Trocas de fralda: ${diapers}
-• Estoque de leite materno: ${state.milkStash.fridgeMl + state.milkStash.freezerMl} ml`;
+• Estoque de leite materno: ${(state.milkStash.fridgeMl || 0) + (state.milkStash.freezerMl || 0)} ml`;
 
       const ta = document.createElement('textarea');
       ta.value = report;
@@ -2238,7 +2046,7 @@ ${lastGrowth ? `📏 Últimas medidas: ${lastGrowth.weight}kg • ${lastGrowth.h
       ta.select();
       document.execCommand('copy');
       document.body.removeChild(ta);
-      showToast('Relatório copiado! Pronto para enviar ao pediatra.');
+      showToast('Relatório copiado para enviar ao pediatra!');
     };
 
     let currentStatsMetric = 'count';
@@ -2258,13 +2066,12 @@ ${lastGrowth ? `📏 Últimas medidas: ${lastGrowth.weight}kg • ${lastGrowth.h
     window.renderStatistics = function () {
       const baby = getActiveBaby();
       const selectEl = document.getElementById('stats-category-select');
-      if (selectEl.options.length === 0) {
-        selectEl.innerHTML = ACTIVITIES.map(a => {
-          const count = state.records.filter(r => r.babyId === baby.id && r.activityId === a.id).length;
-          return `<option value="${a.id}">${a.label} (${count})</option>`;
-        }).join('');
-        selectEl.value = 'sleep';
-      }
+      const prevVal = selectEl.value || 'sleep';
+      selectEl.innerHTML = ACTIVITIES.map(a => {
+        const count = state.records.filter(r => r.babyId === baby.id && r.activityId === a.id).length;
+        return `<option value="${a.id}">${a.label} (${count})</option>`;
+      }).join('');
+      selectEl.value = prevVal;
 
       const actId = selectEl.value;
       const act = ACTIVITIES.find(a => a.id === actId) || ACTIVITIES[0];
@@ -2381,7 +2188,7 @@ ${lastGrowth ? `📏 Últimas medidas: ${lastGrowth.weight}kg • ${lastGrowth.h
         const napMins = recs.filter(r => r.subType !== 'night').reduce((s, r) => s + (r.durationMinutes || 0), 0);
         const nightMins = recs.filter(r => r.subType === 'night').reduce((s, r) => s + (r.durationMinutes || 0), 0);
         breakdownEl.innerHTML = `
-          <h4 class="font-display font-bold text-sm">Sonecas Diurnas vs Sono Noturno (Desbloqueado)</h4>
+          <h4 class="font-display font-bold text-sm">Sonecas Diurnas vs Sono Noturno</h4>
           <div class="grid grid-cols-2 gap-3">
             <div class="p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200/60 dark:border-amber-900/40">
               <span class="text-[11px] font-bold text-amber-700 dark:text-amber-300">☀️ Sonecas Diurnas</span>
@@ -2395,27 +2202,11 @@ ${lastGrowth ? `📏 Últimas medidas: ${lastGrowth.weight}kg • ${lastGrowth.h
             </div>
           </div>
         `;
-      } else if (actId === 'breastfeeding') {
-        const leftCount = recs.filter(r => r.subType === 'left').length;
-        const rightCount = recs.filter(r => r.subType === 'right').length;
-        breakdownEl.innerHTML = `
-          <h4 class="font-display font-bold text-sm">Equilíbrio entre Seios (Desbloqueado)</h4>
-          <div class="grid grid-cols-2 gap-3">
-            <div class="p-3 rounded-2xl bg-pink-50 dark:bg-pink-950/30">
-              <span class="text-xs font-bold text-pink-600">👈 Seio Esquerdo</span>
-              <p class="font-display font-extrabold text-lg">${leftCount}x</p>
-            </div>
-            <div class="p-3 rounded-2xl bg-purple-50 dark:bg-purple-950/30">
-              <span class="text-xs font-bold text-purple-600">👉 Seio Direito</span>
-              <p class="font-display font-extrabold text-lg">${rightCount}x</p>
-            </div>
-          </div>
-        `;
       } else {
         breakdownEl.innerHTML = `
           <h4 class="font-display font-bold text-sm">Resumo Detalhado — ${act.label}</h4>
           <p class="text-xs text-slate-500 dark:text-slate-400">
-            Foram registrados <strong>${recs.length}</strong> eventos nos últimos ${daysRange} dias, com intervalo médio de <strong>${avgIntervalText}</strong> entre cada ocorrência.
+            Foram registrados <strong>${recs.length}</strong> eventos nos últimos ${daysRange} dias, com intervalo médio de <strong>${avgIntervalText}</strong>.
           </p>
         `;
       }
@@ -2433,6 +2224,17 @@ ${lastGrowth ? `📏 Últimas medidas: ${lastGrowth.weight}kg • ${lastGrowth.h
       if (sub === 'saltos') renderSaltosPanel();
       if (sub === 'crescimento') renderGrowthPanel();
       if (sub === 'estoque') renderMilkStashPanel();
+    };
+
+    window.toggleMilestone = function (milestoneId) {
+      const baby = getActiveBaby();
+      if (!state.milestones) state.milestones = {};
+      if (!state.milestones[baby.id]) state.milestones[baby.id] = {};
+      const current = !!state.milestones[baby.id][milestoneId];
+      state.milestones[baby.id][milestoneId] = !current;
+      persistState(true);
+      renderSaltosPanel();
+      showToast(!current ? 'Marco conquistado e sincronizado!' : 'Marco desmarcado.');
     };
 
     function renderSaltosPanel() {
@@ -2462,6 +2264,25 @@ ${lastGrowth ? `📏 Últimas medidas: ${lastGrowth.weight}kg • ${lastGrowth.h
         </div>
         <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"><strong>Marcos &amp; Saltos:</strong> ${g.leap}</p>
       `;
+
+      const babyMilestones = (state.milestones && state.milestones[baby.id]) || {};
+      const doneCount = MILESTONES_LIST.filter(m => !!babyMilestones[m.id]).length;
+      document.getElementById('milestones-progress-text').textContent = `${doneCount}/${MILESTONES_LIST.length} concluídos`;
+
+      document.getElementById('milestones-checklist').innerHTML = MILESTONES_LIST.map(m => {
+        const checked = !!babyMilestones[m.id];
+        return `
+          <button type="button" onclick="toggleMilestone('${m.id}')" class="w-full p-3 rounded-2xl border ${checked ? 'border-emerald-400 bg-emerald-50/70 dark:bg-emerald-950/30' : 'border-slate-200/70 dark:border-night-800 bg-slate-50/50 dark:bg-night-950'} flex items-center justify-between text-left transition">
+            <div>
+              <span class="text-xs font-bold ${checked ? 'line-through text-slate-400' : ''}">${m.title}</span>
+              <span class="block text-[10px] text-slate-400">${m.ageHint}</span>
+            </div>
+            <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold ${checked ? 'bg-emerald-500 text-white' : 'bg-slate-200 dark:bg-night-800 text-slate-400'}">
+              ${checked ? '✓' : ''}
+            </span>
+          </button>
+        `;
+      }).join('');
 
       document.getElementById('age-guide-list').innerHTML = AGE_GUIDES.map(item => `
         <div class="p-3 rounded-2xl border ${item.label === g.label ? 'border-brand-500 bg-brand-50/40 dark:bg-brand-950/20' : 'border-slate-100 dark:border-night-800'} flex items-center justify-between">
@@ -2530,7 +2351,7 @@ ${lastGrowth ? `📏 Últimas medidas: ${lastGrowth.weight}kg • ${lastGrowth.h
       });
       persistState(true);
       renderGrowthPanel();
-      showToast('Medidas salvas na curva de crescimento!');
+      showToast('Medidas salvas e sincronizadas!');
     };
 
     function renderMilkStashPanel() {
@@ -2566,7 +2387,7 @@ ${lastGrowth ? `📏 Últimas medidas: ${lastGrowth.weight}kg • ${lastGrowth.h
       });
       persistState(true);
       renderMilkStashPanel();
-      showToast('Estoque de leite atualizado!');
+      showToast('Estoque de leite atualizado e sincronizado!');
     };
 
     function renderBabiesList() {
@@ -2594,7 +2415,6 @@ ${lastGrowth ? `📏 Últimas medidas: ${lastGrowth.weight}kg • ${lastGrowth.h
     window.selectActiveBaby = function (id) {
       state.activeBabyId = id;
       persistState(false);
-      document.getElementById('stats-category-select').innerHTML = '';
       refreshAllViews();
       showToast(`Perfil alternado para ${getActiveBaby().name}`);
     };
@@ -2648,7 +2468,7 @@ ${lastGrowth ? `📏 Últimas medidas: ${lastGrowth.weight}kg • ${lastGrowth.h
       persistState(true);
       closeModal('baby-modal');
       refreshAllViews();
-      showToast(`Perfil de ${name} salvo!`);
+      showToast(`Perfil de ${name} salvo e sincronizado!`);
     };
 
     let contractionTicker = null;
@@ -2775,7 +2595,7 @@ ${lastGrowth ? `📏 Últimas medidas: ${lastGrowth.weight}kg • ${lastGrowth.h
       if (tab === 'timeline') renderFullTimeline();
       if (tab === 'desenvolvimento') switchDevSubtab('saltos');
       if (tab === 'conta') {
-        updateSyncStatusUI();
+        updateSyncBadgeUI();
         renderBabiesList();
       }
       lucide.createIcons();
@@ -2816,10 +2636,10 @@ ${lastGrowth ? `📏 Últimas medidas: ${lastGrowth.weight}kg • ${lastGrowth.h
         try {
           const parsed = JSON.parse(ev.target.result);
           if (parsed && parsed.babies) {
-            state = { ...createInitialState(), ...parsed };
+            state = { ...createInitialState(), ...parsed, updatedAt: Date.now() };
             persistState(true);
             refreshAllViews();
-            showToast('Backup importado e sincronizado!');
+            showToast('Backup importado e sincronizado na nuvem!');
           }
         } catch (err) {
           showToast('Arquivo inválido.', 'error');
@@ -2839,7 +2659,6 @@ ${lastGrowth ? `📏 Últimas medidas: ${lastGrowth.weight}kg • ${lastGrowth.h
       const baby = getActiveBaby();
       const age = getBabyAgeInfo(baby.dob);
       document.getElementById('header-baby-name').textContent = baby.name;
-      document.getElementById('header-baby-avatar').textContent = baby.name[0].toUpperCase();
       document.getElementById('header-baby-age').textContent = age.label;
 
       renderActivitiesCarousel();
@@ -2847,6 +2666,7 @@ ${lastGrowth ? `📏 Últimas medidas: ${lastGrowth.weight}kg • ${lastGrowth.h
       updateSweetSpotCard();
       renderHomeRecords();
       renderActiveTimerBanner();
+      updateSyncBadgeUI();
       lucide.createIcons();
     }
 
@@ -2854,8 +2674,7 @@ ${lastGrowth ? `📏 Últimas medidas: ${lastGrowth.weight}kg • ${lastGrowth.h
       populateFilterSelects();
       applyDarkMode();
       refreshAllViews();
-      updateSyncStatusUI();
-      startRealtimeSyncLoop();
+      startRealtimeLoop();
       setInterval(() => {
         updateSweetSpotCard();
         renderRuler24h();
